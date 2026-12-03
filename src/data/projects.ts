@@ -17,7 +17,11 @@ export const projects: Project[] = [
       "Payment gateway integration",
     ],
     githubUrl: "https://github.com/anand-yv/Flight-Booking-System",
-    // liveUrl: "https://flight-booking.example.com",
+    // DUMMY values below: set imageUrl to a real screenshot (it replaces `art`) and liveUrl to a real link.
+    art: "flight",
+    liveUrl: "https://example.com",
+    rotation: -1,
+    accent: 1,
   },
   {
     id: "video-streaming",
@@ -35,6 +39,11 @@ export const projects: Project[] = [
       "Scalable architecture for high traffic",
     ],
     githubUrl: "https://github.com/anand-yv/EngageVid",
+    // DUMMY values below: set imageUrl to a real screenshot (it replaces `art`) and liveUrl to a real link.
+    art: "video",
+    liveUrl: "https://example.com",
+    rotation: 1.2,
+    accent: 2,
   },
   {
     id: "trendsift",
@@ -52,23 +61,32 @@ export const projects: Project[] = [
       "RESTful API for data access",
     ],
     githubUrl: "https://github.com/anand-yv/twitter-trend-scrapper",
+    // DUMMY values below: set imageUrl to a real screenshot (it replaces `art`) and liveUrl to a real link.
+    art: "trend",
+    liveUrl: "https://example.com",
+    rotation: -1.4,
+    accent: 3,
   },
   {
     id: "health-assist-ai",
     title: "Health Assist AI",
-    description: "AI-powered health assistance platform with symptom analysis and recommendations.",
+    description: "Browser-based ML screening for diabetes, heart disease and Parkinson's. Models run on-device; nothing is sent anywhere.",
     longDescription:
-      "An AI-powered health assistance application that provides symptom analysis, health recommendations, and medication reminders. The backend integrates with AI models for natural language processing, manages user health data securely, and provides personalized insights. Features include secure data storage, HIPAA-compliant architecture considerations, and RESTful API.",
-    technologies: ["Spring Boot", "React", "PostgreSQL", "AI/ML Integration", "REST API", "JWT"],
-    category: "fullstack",
+      "An educational health-screening tool that runs three trained machine-learning models entirely in the browser, with no backend, database or data collection. Pick a condition, enter the measurements, and get a prediction with its probability, plus a chart showing where you land among the real patients in the dataset and the factors that drove the result. Models are retrained in Python and exported as weights for the React front end.",
+    technologies: ["React", "TypeScript", "Vite", "Python", "Machine Learning", "GitHub Pages"],
+    category: "frontend",
     highlights: [
-      "AI model integration for health analysis",
-      "Secure health data management",
-      "Personalized recommendation engine",
-      "JWT-based secure authentication",
-      "RESTful API with comprehensive error handling",
+      "Three models: Diabetes (Linear SVM, 77.3%), Heart disease (Logistic Regression, 82.0%), Parkinson's (Linear SVM, 87.2%)",
+      "100% in-browser inference: no backend, nothing leaves your device",
+      "Explains each result with a patient-distribution chart and top feature drivers",
+      "Python retraining script exports weights; deployed to GitHub Pages via GitHub Actions",
     ],
     githubUrl: "https://github.com/anand-yv/Health-Assist-AI",
+    imageUrl: "/projects/health-assist-ai.png",
+    art: "health",
+    liveUrl: "https://anand-yv.github.io/Health-Assist-AI/",
+    rotation: 1,
+    accent: 4,
   },
 ];
 
