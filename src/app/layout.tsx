@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/lib/theme-provider";
 import { ChatProvider } from "@/lib/chat-context";
 import { Navbar } from "@/components/layout/navbar";
 import { PortfolioChatDynamic } from "@/components/ai/portfolio-chat-dynamic";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { Intro } from "@/components/layout/intro";
 
 const geistSans = Geist({
@@ -104,6 +105,7 @@ export default function RootLayout({
           enableSystem
         >
           <ChatProvider>
+            <SmoothScroll />
             <Intro />
             <Navbar />
             <main className="pt-[var(--nav-height)]">{children}</main>

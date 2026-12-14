@@ -59,16 +59,43 @@ function ScrollPanel({ className, children }: { className?: string; children: Re
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // `pos` is kept as a float because scrollTop rounds, which would stall the last few pixels.
+    let pos = 0;
+    let target = 0;
+    let frame = 0;
+    let last = 0;
+    const glide = (now: number) => {
+      const k = 1 - Math.exp(-(now - last) / 70);
+      last = now;
+      pos += (target - pos) * k;
+      if (Math.abs(target - pos) < 0.5) pos = target;
+      el.scrollTop = pos;
+      frame = pos === target ? 0 : requestAnimationFrame(glide);
+    };
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // pinch-zoom, or a sideways swipe
       const max = el.scrollHeight - el.clientHeight;
       if (max <= 1) return; // content fits: nothing to scroll, so leave the wheel to the page
       const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * el.clientHeight : e.deltaY;
       e.preventDefault(); // always consumed, even at the top or bottom, so the page behind never moves
-      el.scrollTop = clamp(el.scrollTop + dy, 0, max);
+      if (instant) {
+        el.scrollTop = clamp(el.scrollTop + dy, 0, max);
+        return;
+      }
+      // Mid-glide, further notches add to where we're heading; otherwise start from where the panel is now.
+      if (!frame) pos = target = el.scrollTop;
+      target = clamp(target + dy, 0, max);
+      if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(glide);
+      }
     };
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -235,6 +262,7 @@ export function ProjectsFan({ projects }: { projects: Project[] }) {
   const [interacted, setInteracted] = React.useState(false);
   const [dragging, setDragging] = React.useState(false);
   const [dragDx, setDragDx] = React.useState(0);
+  const [wheeling, setWheeling] = React.useState(false);
   const [dims, setDims] = React.useState({ vw: 1280, card: 247 });
 
   const blockRef = React.useRef<HTMLDivElement | null>(null); // ruler + cards: where trackpad swipes are handled
@@ -290,6 +318,7 @@ export function ProjectsFan({ projects }: { projects: Project[] }) {
       const { active: a, spacing: s } = latest.current;
       const target = Math.round(a + accum / s);
       accum = 0;
+      setWheeling(false);
       setDragging(false);
       setDragDx(0);
       select(target);
@@ -302,6 +331,7 @@ export function ProjectsFan({ projects }: { projects: Project[] }) {
       const { spacing: s } = latest.current;
       const dx = e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX; // Firefox can report lines instead of pixels
       accum = clamp(accum + dx, -2 * s, 2 * s); // at most two cards per swipe
+      setWheeling(true);
       setDragging(true);
       setDragDx(-accum);
       clearTimeout(timer);
@@ -389,9 +419,11 @@ export function ProjectsFan({ projects }: { projects: Project[] }) {
               animate={state}
               whileHover={!isActive && dealt && !reduced && !dragging ? { y: state.y - 14 } : undefined}
               transition={
-                reduced || dragging
+                reduced || (dragging && !wheeling)
                   ? { duration: 0 }
-                  : { type: "spring", stiffness: 210, damping: 24, delay: interacted ? 0 : i * 0.08 }
+                  : wheeling
+                    ? { type: "tween", duration: 0.18, ease: "easeOut" }
+                    : { type: "spring", stiffness: 210, damping: 24, delay: interacted ? 0 : i * 0.08 }
               }
               style={
                 {
