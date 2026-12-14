@@ -665,21 +665,6 @@ html[data-palette="forest"].dark {
   --pop-4: oklch(0.56 0.03 80);
 }
 
-/* ---- Custom cursor (see CursorFx). The native cursor is hidden only while the effect is on;
-        text fields and embedded documents keep theirs. ---- */
-html[data-cursor-fx="on"],
-html[data-cursor-fx="on"] * {
-  cursor: none !important;
-}
-
-html[data-cursor-fx="on"] :is(input, textarea, select) {
-  cursor: text !important;
-}
-
-html[data-cursor-fx="on"] :is(object, iframe, embed) {
-  cursor: auto !important;
-}
-
 /* ---- Scrollbars: slim, quiet, ink-coloured. The thumb is a translucent ink pill that deepens on hover
         and while dragging (ink works on light, dark and every palette; an accent colour would be too
         faint on the cream page). Chrome, Edge and Safari use the ::-webkit-scrollbar rules; Firefox

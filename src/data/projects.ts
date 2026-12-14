@@ -88,5 +88,25 @@ export const projects: Project[] = [
     rotation: 1,
     accent: 4,
   },
+  {
+    id: "retain",
+    title: "Retain",
+    description: "Spaced-repetition revision tracker: log what you study and it tells you what to revise each day.",
+    longDescription:
+      "A personal learning tracker built around spaced repetition. Topics live under subjects and can be nested, each with a question and a hidden answer; Retain schedules revisions with the FSRS memory model or fixed intervals. It is local-first, so it works offline and syncs across devices through a Spring Boot API, with passwordless sign-in by emailed code.",
+    technologies: ["Spring Boot", "Java 21", "React", "TypeScript", "PostgreSQL", "Docker"],
+    category: "fullstack",
+    highlights: [
+      "Adaptive FSRS scheduling or your own fixed intervals",
+      "Local-first with IndexedDB: works offline and syncs across devices",
+      "Passwordless sign-in with emailed one-time codes and HttpOnly session cookies",
+      "Schedule, calendar, activity grid and recall insights",
+      "Deployed on Vercel, Render and Neon, with integration and end-to-end tests",
+    ],
+    githubUrl: "https://github.com/anand-yv/retain",
+    imageUrl: "/projects/retain.png",
+    liveUrl: "https://retain-info.vercel.app",
+    rotation: -0.8,
+    accent: 3,
+  },
 ];
-

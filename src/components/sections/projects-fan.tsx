@@ -134,7 +134,6 @@ function Ruler({
       <div
         ref={trackRef}
         role="slider"
-        data-cursor="drag"
         tabIndex={0}
         aria-label="Project ruler"
         aria-valuemin={1}
@@ -330,7 +329,6 @@ export function ProjectsFan({ projects }: { projects: Project[] }) {
         ref={wrapRef}
         tabIndex={0}
         role="group"
-        data-cursor="drag"
         aria-roledescription="carousel"
         aria-label="Projects"
         onKeyDown={(e) => {
@@ -374,7 +372,6 @@ export function ProjectsFan({ projects }: { projects: Project[] }) {
               key={project.id}
               ref={i === 0 ? cardRef : undefined}
               role={isActive ? undefined : "button"}
-              data-cursor={isActive ? undefined : "view"}
               tabIndex={isActive ? -1 : 0}
               aria-label={isActive ? undefined : `Show ${project.title}`}
               onClick={isActive ? undefined : () => !justDragged.current && select(i)}
@@ -421,7 +418,6 @@ export function ProjectsFan({ projects }: { projects: Project[] }) {
                 <div
                   className="sketch-box sketch-box--pop absolute inset-0 flex flex-col p-3"
                   style={faceStyle}
-                  data-cursor={isActive && !isFlipped ? "flip" : undefined}
                   onClick={isActive && !isFlipped ? () => !justDragged.current && setFlipped(true) : undefined}
                 >
                   <div inert={!isActive || isFlipped} className="flex h-full flex-col">
@@ -483,7 +479,6 @@ export function ProjectsFan({ projects }: { projects: Project[] }) {
                 <div
                   className="sketch-box sketch-box--pop absolute inset-0 flex flex-col p-3"
                   style={{ ...faceStyle, transform: "rotateY(180deg)" }}
-                  data-cursor={isFlipped ? "back" : undefined}
                   onClick={isFlipped ? () => !justDragged.current && setFlipped(false) : undefined}
                 >
                   <div inert={!isFlipped} className="flex h-full flex-col">
