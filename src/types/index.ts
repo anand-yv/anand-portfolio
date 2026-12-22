@@ -17,7 +17,7 @@ export interface Project {
   description: string;
   longDescription: string;
   technologies: string[];
-  category: "backend" | "fullstack" | "frontend" | "other";
+  category: "backend" | "fullstack" | "frontend" | "mobile" | "other";
   githubUrl?: string;
   liveUrl?: string;
   imageUrl?: string;

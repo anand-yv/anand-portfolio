@@ -109,4 +109,25 @@ export const projects: Project[] = [
     rotation: -0.8,
     accent: 3,
   },
+  {
+    id: "screen-pulse",
+    title: "Screen Pulse",
+    description: "Ad-free, offline Android screen-time tracker with a Material-style UI. A 55 KB APK with no libraries and no internet permission.",
+    longDescription:
+      "An open-source Android app that shows how long you use your phone by day, week, month, quarter, year or a custom range. Android only keeps about nine days of usage data, so Screen Pulse syncs it into its own small SQLite database and keeps the history, even for apps you later uninstall. Everything is drawn with custom views, with no chart or UI libraries, and nothing ever leaves the phone.",
+    technologies: ["Android", "Java", "SQLite", "Material Design", "UsageStatsManager", "R8"],
+    category: "mobile",
+    highlights: [
+      "Interactive charts, a Material pie chart and a GitHub-style yearly activity calendar, all custom-drawn",
+      "Keeps history beyond Android's 9-day limit, including uninstalled apps",
+      "55 KB release APK with no dependencies and no INTERNET permission",
+      "Daily-goal colours, light/dark themes, six accent colours, custom date ranges",
+      "MIT licensed, with a written engineering rulebook (size budgets, privacy, UI and release checks)",
+    ],
+    githubUrl: "https://github.com/anand-yv/screen-pulse",
+    imageUrl: "/projects/screen-pulse.png",
+    liveUrl: "https://github.com/anand-yv/screen-pulse/releases/latest",
+    rotation: 1.2,
+    accent: 2,
+  },
 ];
