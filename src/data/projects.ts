@@ -2,6 +2,46 @@ import { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    id: "tinycommand",
+    title: "TinyCommand",
+    description: "Forms, workflows and AI agents in one login: describe what you need in plain English and it builds it for you to approve.",
+    longDescription:
+      "TinyCommand is a product for building forms, workflows, AI agents, email campaigns, lead lists and client portals from a plain-English description. At Instinct Innovations I work on its React frontend and on the services behind it: Spring Boot backend services, plus AWS Lambda functions that process work asynchronously through SQS queues.",
+    technologies: ["React", "Spring Boot", "AWS Lambda", "AWS SQS", "REST API", "Microservices"],
+    category: "fullstack",
+    highlights: [
+      "React frontend for a multi-product platform: forms, workflows, agents, email and portals",
+      "Spring Boot backend services behind the product",
+      "AWS Lambda functions fed by SQS queues for asynchronous work",
+      "Built as part of a team at Instinct Innovations (source code is private)",
+    ],
+    imageUrl: "/projects/tinycommand.png",
+    liveUrl: "https://tinycommand.com/",
+    liveLabel: "Visit site",
+    rotation: -1,
+    accent: 1,
+  },
+  {
+    id: "frank-ross-pharmacy",
+    title: "Frank Ross Pharmacy",
+    description: "Online pharmacy storefront for a Kolkata pharmacy chain: browse medicines and care products, check a pincode, and order.",
+    longDescription:
+      "The customer-facing website for Frank Ross Pharmacy, an online medicine store in Kolkata. It covers product search, categories for medicines, personal care, baby care and nutrition, offers and combo deals, store locator, pincode-based delivery checks, login and cart. At Instinct Innovations I worked on its Next.js frontend.",
+    technologies: ["Next.js", "React", "E-commerce", "Responsive UI"],
+    category: "frontend",
+    highlights: [
+      "Next.js frontend for a live pharmacy storefront",
+      "Search, category browsing, offers, cart and login flows",
+      "Pincode check to choose a delivery location",
+      "Built as part of a team at Instinct Innovations (source code is private)",
+    ],
+    imageUrl: "/projects/frank-ross.png",
+    liveUrl: "https://frankrosspharmacy.com/",
+    liveLabel: "Visit site",
+    rotation: 1,
+    accent: 4,
+  },
+  {
     id: "retain",
     title: "Retain",
     description: "Spaced-repetition revision tracker: log what you study and it tells you what to revise each day.",
