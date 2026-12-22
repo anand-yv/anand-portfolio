@@ -20,6 +20,8 @@ export interface Project {
   category: "backend" | "fullstack" | "frontend" | "mobile" | "other";
   githubUrl?: string;
   liveUrl?: string;
+  /** Text for the live link when it is not a website, e.g. "Download APK". Defaults to "Live". */
+  liveLabel?: string;
   imageUrl?: string;
   /** Built-in placeholder artwork (follows the palette) used when there is no imageUrl. */
   art?: "flight" | "video" | "trend" | "health";

@@ -20,7 +20,7 @@ function shortTitle(title: string) {
 
 /* ------------------------------------------------------------------ card */
 
-function CardLink({ href, children }: { href: string; children: React.ReactNode }) {
+export function CardLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
       href={href}
@@ -500,7 +500,7 @@ export function ProjectsFan({ projects }: { projects: Project[] }) {
                     <div className="mt-auto flex items-center justify-between gap-3 pb-1 pt-3">
                       <div className="flex items-center gap-4">
                         {project.githubUrl ? <CardLink href={project.githubUrl}>Code</CardLink> : null}
-                        {project.liveUrl ? <CardLink href={project.liveUrl}>Live</CardLink> : null}
+                        {project.liveUrl ? <CardLink href={project.liveUrl}>{project.liveLabel ?? "Live"}</CardLink> : null}
                       </div>
                       <FlipButton onClick={() => setFlipped(true)} label={`Flip ${project.title} to read details`} />
                     </div>

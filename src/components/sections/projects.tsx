@@ -1,7 +1,7 @@
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/sections/section-header";
-import { ProjectsFan } from "@/components/sections/projects-fan";
+import { ProjectsView } from "@/components/sections/projects-view";
 import { projects } from "@/data/projects";
 
 export function Projects() {
@@ -12,11 +12,11 @@ export function Projects() {
           index="03"
           label="projects"
           title="Things I've built"
-          description="A hand of cards: swipe through them, then flip one to read the details."
+          description="Swipe through the hand and flip a card for the details, or switch to See all to view every project at once."
         />
       </Reveal>
       <div className="mt-10">
-        <ProjectsFan projects={projects} />
+        <ProjectsView projects={projects} />
       </div>
     </SectionWrapper>
   );
