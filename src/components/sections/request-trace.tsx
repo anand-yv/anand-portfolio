@@ -27,8 +27,9 @@ export function useArrival(request: string) {
  * One line showing a request's trip: the path fills towards the db, then turns green from the db
  * back to the client. Give it a `key` per request so it replays.
  */
-export function RequestTrace({ done, className }: { done: boolean; className?: string }) {
-  const reduced = useReducedMotion();
+export function RequestTrace({ done, instant = false, className }: { done: boolean; instant?: boolean; className?: string }) {
+  // `instant` draws the finished trip, for a response that is already there.
+  const reduced = useReducedMotion() || instant;
   const links = HOPS.length - 1;
 
   return (

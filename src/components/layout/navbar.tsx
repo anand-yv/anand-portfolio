@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+import { Explorer } from "./explorer";
 import { useChat } from "@/lib/chat-context";
 import { personalInfo } from "@/data/personal";
 import { cn } from "@/lib/utils";
@@ -113,9 +114,9 @@ export function Navbar() {
 
   return (
     <>
-      {/* wide screens: a quiet list in the margin */}
-      <nav aria-label="Main" className="fixed left-6 top-8 z-40 hidden lg:block">
-        <NavList active={active} itemClassName="py-1" />
+      {/* wide screens: a file explorer in the margin */}
+      <nav aria-label="Main" className="fixed left-3 top-8 z-40 hidden w-40 lg:block">
+        <Explorer links={navLinks} active={active} />
       </nav>
       <div className="fixed right-6 top-6 z-40 hidden lg:block xl:right-[27.5rem] 2xl:right-[37.5rem]">
         <ThemeToggle />

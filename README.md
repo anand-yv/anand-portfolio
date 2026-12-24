@@ -204,8 +204,9 @@ If you add environment variables (for example, `GEMINI_API_KEY` for the floating
 - **Look:** one narrow column, lots of space, numbered sections, Geist and Geist Mono only. Colours are tokens in `src/app/globals.css` (black and white plus one green, `--ok`), with the shared `.link`, `.btn` and `.field` classes.
 - **Sections:** each uses `src/components/layout/section.tsx`. Order: About, Projects, Experience (with Education), Skills, Contact.
 - **Intro:** `src/components/layout/intro.tsx`: bug, fix, deploy, live. First visit only, any click or key skips it, off for reduced motion.
+- **Menu:** on wide screens it is drawn as a file explorer (`src/components/layout/explorer.tsx`).
 - **Projects:** "send request". Each project is a `GET /id` row; picking one opens it with a client → api → service → db trace. Set `imageUrl`, `liveUrl` and `liveLabel` in `src/data/projects.ts`.
-- **Right sidebar** (1280px and up): a console that answers for the section being read, until a project or the assistant is opened. Smaller screens open a project in a bottom sheet or drawer.
+- **Right sidebar** (1280px and up): editor tabs for opened projects and the resume, beside a JSON view of the section being read, until a project or the assistant is opened. Smaller screens open a project in a bottom sheet or drawer.
 - **Contact:** `contact-form.tsx` has no backend; it opens a pre-filled draft in the visitor's email app (`mailto:`).
 
 ## 🤖 Floating portfolio chat (Gemini)

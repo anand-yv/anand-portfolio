@@ -75,6 +75,7 @@ export function Intro() {
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
         >
           <div aria-hidden className="w-full max-w-md">
+            <p className="text-muted-foreground/70">{"// shipping a fix…"}</p>
             <p className={cn("whitespace-pre text-foreground", fixing && "text-muted-foreground line-through")}>
               {typed(BUG, time)}
               {!failed ? <span className="ml-0.5 inline-block h-3.5 w-1.5 bg-foreground align-middle" /> : null}

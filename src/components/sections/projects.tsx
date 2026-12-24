@@ -7,23 +7,28 @@ import { ProjectResponse } from "@/components/sections/project-response";
 import { ProjectSheet } from "@/components/sections/project-sheet";
 import { RequestTrace, useArrival } from "@/components/sections/request-trace";
 import { SidebarConsole } from "@/components/sections/sidebar-console";
+import { SidebarTabs } from "@/components/sections/sidebar-tabs";
+import { ResumeFile } from "@/components/sections/resume-file";
 import { projects } from "@/data/projects";
 import { useChat } from "@/lib/chat-context";
+import { OPEN_FILE, RESUME_FILE, SIDEBAR_QUERY } from "@/lib/editor-files";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
 
-/** From this width there is room for the preview to live in a sidebar (Tailwind's `xl`). */
-const SIDEBAR_QUERY = "(min-width: 1280px)";
+const fileTab = (id: string) => ({ id, label: id, title: projects.find((project) => project.id === id)?.title ?? id });
 export function Projects() {
   const { closeChat } = useChat();
-  // Nothing is open until a project is clicked. `peek` is the one under the pointer.
-  const [shown, setShown] = React.useState<Project | null>(null);
+  // Nothing is open until something is clicked. `tabs` are the files with a tab in the sidebar, in
+  // the order they were opened, and `activeId` the one in view. `peek` is the row under the pointer.
+  const [tabs, setTabs] = React.useState<string[]>([]);
+  const [activeId, setActiveId] = React.useState<string | null>(null);
+  const shown = projects.find((project) => project.id === activeId) ?? null;
   const [peek, setPeek] = React.useState<Project | null>(null);
-  const sidebarRef = React.useRef<HTMLElement>(null);
-  // Counts the clicks, so picking the same project again sends a new request.
-  const [seq, setSeq] = React.useState(0);
-  const request = `${shown?.id}:${seq}`;
-  const done = useArrival(request);
+  const sidebarRef = React.useRef<HTMLDivElement>(null);
+  // Each click on a project sends a request; `fresh` is false after merely switching tabs.
+  const [sent, setSent] = React.useState({ request: "", fresh: false });
+  const arrived = useArrival(sent.request);
+  const done = !sent.fresh || arrived;
   // Below the sidebar breakpoint the preview opens as a panel over the page.
   const [open, setOpen] = React.useState(false);
 
@@ -35,15 +40,50 @@ export function Projects() {
     return () => query.removeEventListener("change", onChange);
   }, []);
 
-  function show(project: Project) {
-    setShown(project);
-    setSeq((n) => n + 1);
-    setPeek(null);
-    // The assistant covers the sidebar, so it makes way for the project.
+  /** Gives a file a tab (if it has none yet) and brings it into view. */
+  function openTab(id: string) {
+    setActiveId(id);
+    setTabs((open) => (open.includes(id) ? open : [...open, id]));
+    // The assistant covers the sidebar, so it makes way.
     closeChat();
     sidebarRef.current?.scrollTo({ top: 0 });
+  }
+
+  function show(project: Project) {
+    openTab(project.id);
+    setPeek(null);
+    setSent((last) => ({ request: `${project.id}:${Number(last.request.split(":")[1] ?? 0) + 1}`, fresh: true }));
     if (!window.matchMedia(SIDEBAR_QUERY).matches) setOpen(true);
   }
+
+  function select(id: string | null) {
+    setActiveId(id);
+    setSent((last) => ({ ...last, fresh: false }));
+    sidebarRef.current?.scrollTo({ top: 0 });
+  }
+
+  /** Closing the tab in view moves to its neighbour, or back to the section file. */
+  function close(id: string) {
+    const index = tabs.indexOf(id);
+    const left = tabs.filter((other) => other !== id);
+    setTabs(left);
+    if (activeId === id) select(left[index] ?? left[index - 1] ?? null);
+  }
+
+  // Files picked elsewhere (the explorer, the Resume link) open the same way.
+  const openRef = React.useRef<(id: string) => void>(() => {});
+  React.useEffect(() => {
+    openRef.current = (id) => {
+      const project = projects.find((p) => p.id === id);
+      if (project) show(project);
+      else if (id === RESUME_FILE) openTab(id);
+    };
+  });
+  React.useEffect(() => {
+    const onOpen = (event: Event) => openRef.current((event as CustomEvent<string>).detail);
+    window.addEventListener(OPEN_FILE, onOpen);
+    return () => window.removeEventListener(OPEN_FILE, onOpen);
+  }, []);
 
   // Keyed so that each project fades in and starts with "More" closed.
   const preview = shown ? (
@@ -105,28 +145,27 @@ export function Projects() {
 
       {/* The right sidebar: a live console until a project is clicked. The assistant opens over it. */}
       <aside
-        ref={sidebarRef}
         aria-label="Project and page details"
-        className="scroll-contain [scrollbar-width:none] fixed inset-y-0 right-0 z-30 hidden w-[26rem] overflow-y-auto border-l bg-background px-8 pb-28 pt-8 xl:block 2xl:w-[36rem] 2xl:px-12"
+        className="fixed inset-y-0 right-0 z-30 hidden w-[26rem] flex-col border-l bg-background pb-[4.5rem] xl:flex 2xl:w-[36rem]"
       >
-        {shown ? (
-          <>
-            <button
-              type="button"
-              onClick={() => setShown(null)}
-              className="link mb-4 cursor-pointer font-mono text-xs text-muted-foreground"
-            >
-              ← close
-            </button>
-            <RequestTrace key={request} done={done} className="mb-5" />
+        <SidebarTabs open={tabs.map(fileTab)} activeId={activeId} onSelect={select} onClose={close} />
+        {activeId === RESUME_FILE ? (
+          <ResumeFile />
+        ) : shown ? (
+          <div
+            ref={sidebarRef}
+            role="tabpanel"
+            className="scroll-contain min-h-0 flex-1 overflow-y-auto px-8 py-6 [scrollbar-width:none] 2xl:px-12"
+          >
+            <RequestTrace key={sent.request + shown.id} done={done} instant={!sent.fresh} className="mb-5" />
             {preview}
-          </>
+          </div>
         ) : (
           <SidebarConsole peek={peek} onOpen={show} />
         )}
       </aside>
 
-      <ProjectSheet project={shown} request={request} done={done} open={open} onClose={() => setOpen(false)} />
+      <ProjectSheet project={shown} request={sent.request} done={done} open={open} onClose={() => setOpen(false)} />
     </Section>
   );
 }

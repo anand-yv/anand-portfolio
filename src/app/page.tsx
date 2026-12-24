@@ -8,7 +8,7 @@ import { Footer } from "@/components/layout/footer";
 export default function Home() {
   return (
     // From `xl` the menu sits on the left and a sidebar on the right.
-    <div className="xl:pl-36 xl:pr-[26rem] 2xl:pr-[36rem]">
+    <div className="xl:pl-44 xl:pr-[26rem] 2xl:pr-[36rem]">
       <div className="mx-auto w-full max-w-2xl px-5 sm:px-12">
         <Intro />
         <Projects />
