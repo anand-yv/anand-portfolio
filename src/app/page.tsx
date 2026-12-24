@@ -1,21 +1,22 @@
-import { Hero } from "@/components/sections/hero";
-import { About } from "@/components/sections/about";
-import { Journey } from "@/components/sections/journey";
+import { Intro } from "@/components/sections/intro-section";
 import { Projects } from "@/components/sections/projects";
+import { Experience } from "@/components/sections/experience";
 import { Skills } from "@/components/sections/skills";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/layout/footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
-      <Hero />
-      <About />
-      <Journey />
-      <Projects />
-      <Skills />
-      <Contact />
-      <Footer />
+    // From `xl` the menu sits on the left and a sidebar on the right.
+    <div className="xl:pl-44 xl:pr-[26rem] 2xl:pr-[36rem]">
+      <div className="mx-auto w-full max-w-2xl px-5 sm:px-12">
+        <Intro />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Contact />
+        <Footer />
+      </div>
     </div>
   );
 }

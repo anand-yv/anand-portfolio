@@ -11,7 +11,7 @@ export type ChatTurn = {
 
 const STORAGE_KEY = "portfolio-chat-v1";
 
-export const STARTER_PROMPTS = [
+const STARTER_PROMPTS = [
   "What's Anand's strongest skill?",
   "Tell me about the Flight Booking project",
   "Is Anand open to work?",

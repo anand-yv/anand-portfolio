@@ -44,23 +44,15 @@ anand-portfolio/
 │   │   ├── layout.tsx           # Fonts, metadata, providers, Navbar, chat
 │   │   ├── page.tsx             # Home page: composes all sections
 │   │   ├── globals.css          # Tailwind, design tokens, theme variables
-│   │   ├── icon.png             # Favicon
+│   │   ├── icon.svg             # Favicon
 │   │   └── api/portfolio-chat/route.ts  # Gemini chat endpoint (server)
 │   │
 │   ├── components/
 │   │   ├── ai/                  # Floating portfolio chat (client)
-│   │   │   ├── portfolio-chat.tsx
-│   │   │   ├── portfolio-chat-dynamic.tsx   # next/dynamic loader
-│   │   │   ├── chat-message-list.tsx
-│   │   │   └── use-portfolio-chat.ts        # State, history, API calls
-│   │   ├── layout/              # navbar, section-wrapper, theme-toggle
-│   │   ├── motion/              # reveal, motion-reveal, stagger, scroll-progress(+dynamic)
-│   │   ├── sections/            # hero (+ atmosphere, motion, showcase, tagline, cta),
-│   │   │                        # about, skills (+ skill-layer-card), projects,
-│   │   │                        # experience, education, contact
-│   │   │                        # (+ contact-channel-card, contact-chat-cta), section-header
-│   │   ├── ui/                  # badge, button, card, dialog, project-card,
-│   │   │                        # separator, skeleton, tech-chip, timeline, toast, typing-text
+│   │   ├── layout/              # navbar, footer, intro, section, smooth-scroll, theme-toggle
+│   │   ├── sections/            # intro-section, projects (+ project-response), experience,
+│   │   │                        # skills, contact (+ contact-form), resume-link
+│   │   ├── ui/                  # button, dialog
 │   │   └── resume-dialog.tsx    # Resume PDF modal
 │   │
 │   ├── data/                    # Content: personal, about, projects, experience, skills, education
@@ -78,10 +70,9 @@ anand-portfolio/
 ### 📌 What goes where
 
 - **`app/`** — Routes and root layout. One page (`page.tsx`) that composes sections.
-- **`components/layout/`** — Navbar, section wrapper, theme toggle. Shared across the app.
-- **`components/sections/`** — One component per block on the page (Hero, About, Skills, etc.).
-- **`components/ui/`** — Buttons, cards, dialogs, badges, etc. Reusable and/or from shadcn.
-- **`components/motion/`** — Scroll reveal, stagger and scroll-progress animations.
+- **`components/layout/`** — Navbar, footer, section, intro, theme toggle. Shared across the app.
+- **`components/sections/`** — One component per block on the page (Intro, Projects, Skills, etc.).
+- **`components/ui/`** — Buttons and dialogs. Reusable and/or from shadcn.
 - **`components/ai/`** — Floating chat widget.
 - **`data/`** — All copy and structured content. Edit here to change what the site says.
 - **`lib/`** — Utilities and providers (e.g. `cn`, ThemeProvider).
@@ -99,8 +90,8 @@ anand-portfolio/
 
 ### Server vs client components
 
-- **Server Components** (default in App Router): Sections (Hero, About, Skills, Projects, Experience, Education, Contact), SectionWrapper, SectionHeader. They render on the server and send no JS for that tree.
-- **Client Components** (`"use client"`): Only where needed — ThemeProvider, Navbar, ThemeToggle, Reveal, HeroTagline, HeroCta, PortfolioChat, ProjectCard, TypingText, TechChip, Dialog, etc. This keeps the initial bundle smaller and improves LCP.
+- **Server Components** (default in App Router): intro, Experience, Skills, Contact, Section, Footer. They render on the server and send no JS for that tree.
+- **Client Components** (`"use client"`): only where needed — ThemeProvider, Navbar, ThemeToggle, Intro, Projects, ContactForm, PortfolioChat, Dialog, etc.
 
 ### Data flow
 
@@ -122,9 +113,7 @@ These are the main performance and UX decisions. Useful for learning how a produ
 
 ### 1. 🎯 LCP (Largest Contentful Paint)
 
-- **Goal:** The main hero heading and the line “I design scalable APIs…” paint as soon as possible.
-- **Approach:** Hero is a **Server Component**. The **h1** and the **LCP paragraph** are rendered on the server with **no client boundary** above them — they are not inside any `"use client"` component. So the browser can paint them with the first HTML/CSS, without waiting for React hydration.
-- **Extra:** Client-only parts of the hero (tagline, CTA) live in small client components (HeroTagline, HeroCta). The floating chat loads via `next/dynamic` from the root layout, so the critical text is not blocked by chat JS.
+- The intro text is a **Server Component**, so it is in the first HTML and does not wait for React.
 
 ### 2. 🔤 Fonts not blocking paint
 
@@ -132,17 +121,13 @@ These are the main performance and UX decisions. Useful for learning how a produ
 
 ### 3. 📦 Resume dialog loaded on demand
 
-- **ResumeDialog** is loaded with **`next/dynamic(..., { ssr: false })`** from the Hero. The Radix Dialog and its tree are not in the initial hero chunk; they load when needed. This reduces the main bundle and helps TBT (Total Blocking Time).
+- **ResumeDialog** is loaded with **`next/dynamic(..., { ssr: false })`** from `resume-link.tsx`. The Radix Dialog and its tree are not in the initial page chunk; they load when needed. This reduces the main bundle and helps TBT (Total Blocking Time).
 
-### 4. 👁️ Reveal and above-the-fold content
-
-- **Reveal** supports **`visibleByDefault`**. For the first hero blocks (e.g. h1, tagline, LCP paragraph), we either don’t wrap them in Reveal or use `visibleByDefault` so they are visible on first paint and don’t wait for IntersectionObserver. Other sections use Reveal for scroll-in effect without blocking LCP.
-
-### 5. 🌓 Theme and hydration
+### 4. 🌓 Theme and hydration
 
 - **`suppressHydrationWarning`** on `<html>` and `<body>` avoids React hydration warnings when the theme is applied on the client (e.g. next-themes reading from localStorage). Theme is applied in a way that doesn’t block the initial paint of the LCP element.
 
-### 6. 📚 Bundle: package imports
+### 5. 📚 Bundle: package imports
 
 - **`next.config.ts`** uses **`experimental.optimizePackageImports`** for `lucide-react` and Radix packages. Only the icons and components you use are bundled, not the whole library. Keeps the client bundle smaller.
 
@@ -216,17 +201,13 @@ If you add environment variables (for example, `GEMINI_API_KEY` for the floating
 
 ## 🎨 Design notes
 
-- **Colours:** tokens live in `src/app/globals.css`: `--brand` is the accent *fill*, `--link` is the accent for *coloured text*, `--marker` is the highlighter, and `--pop-1..4` are the colored-pencil tints used for cards and artwork. The default palette is **yellow**. `indigo`, `tomato` and `forest` (one accent instead of several colours) are optional overrides at the bottom of the file, switchable by visitors with the palette picker in the navbar (`src/components/layout/palette-menu.tsx`, saved in `localStorage`). To drop the alternatives, delete those override blocks and the picker.
-- **Intro:** `src/components/layout/intro.tsx` (multi-language greeting, once per tab session, skipped for reduced motion; an inline script in `layout.tsx` sets `data-intro="skip"` before paint).
-- **Interactive diagram:** `src/components/sections/hero-showcase.tsx` (click a layer for details, or "send request" to animate a request through the stack).
-- **Projects:** `src/components/sections/projects-fan.tsx` is a fanned hand of playing cards. The cards follow your finger/mouse live while dragging and snap on release (with momentum); a ruler above the cards also scrubs through them. Two-finger trackpad swipes also move the cards (and block the browser's back/forward gesture). Tap the front card to flip it: the front shows image, name, Code and Live; the back shows description, highlights and tech. The back face scrolls with the mouse wheel through a hand-written handler (`ScrollPanel`), because Chrome does not wheel-scroll panels inside 3D-flipped cards. While the pointer is over a back face that has something to scroll, the wheel only moves that content and never hands off to the page, even at the top or bottom; a back face whose content fits leaves the wheel to the page. All scrollbars on the site share one style, defined once in `globals.css`. Placeholder artwork is `src/components/ui/project-art.tsx` (follows the palette); set `imageUrl` to a real screenshot to replace it, plus `liveUrl` and `accent` (1-4), in `src/data/projects.ts`.
-- **Type scale:** the small Tailwind sizes are overridden at the top of `src/app/globals.css` (`--text-xs` … `--text-xl`) because the defaults are too small at a 13px root (xs was about 9.8px, sm about 11.4px). Raise or lower those five values to resize text inside cards, chips and timelines without touching spacing or headings.
-- **UI scale:** the whole site is sized in `rem`, so the two `html { font-size }` values in `globals.css` (14px mobile, 13px desktop) scale everything at once.
-- **About:** `src/components/sections/about.tsx`: a highlighted statement beside a "quick facts" card, built from `src/data/about.ts` and your experience/education data.
-- **Cursor:** `src/components/layout/cursor-fx.tsx` draws a dot on the pointer, a ring that follows with a soft lag, and a tapered comet trail. The ring grows over links and buttons, and becomes a labelled sticker over any element with a `data-cursor="..."` attribute (the project cards use `drag`, `flip`, `view` and `back`). Add `data-cursor="word"` to any element to give it a label. Mouse only (not touch), skipped for reduced motion, native cursor kept over text fields, and paused while the resume dialog is open. The footer switch (`cursor-toggle.tsx`) turns it off; the choice is saved in `localStorage`. To remove it entirely, delete `<CursorFx />` and `<CursorToggle />` and the cursor block at the end of `globals.css`.
-- **Skills:** `src/components/sections/skill-sticker-sheet.tsx` shows each skill as a colour-coded sticker on one sheet. The legend filters by layer (click again to reset). It is built from `skills` and `skillLayers` in `src/data/skills.ts`; the `proficiency` field there is deliberately not shown. Sticker colours come from the `--pop-1..4` tokens, so palettes recolour them. Each sticker has an icon from `src/components/sections/skill-icon.tsx`: brand logos from the `simple-icons` package (single-colour, drawn in the text colour; only the imported ones reach the browser) and Lucide line icons for concepts such as REST API. To add a logo, import it from `simple-icons` and add the skill name to the `BRAND` map; skills not listed fall back to a wrench icon.
-- **Contact:** `src/components/sections/postcard.tsx` is a postcard with a compose form. There is no backend: "send it" opens a pre-filled draft in the visitor's email app (`mailto:`), and the email address can be copied.
-- **Section order:** About, Experience & Education (`journey.tsx`), Projects, Skills, Contact.
+- **Look:** one narrow column, lots of space, numbered sections, Geist and Geist Mono only. Colours are tokens in `src/app/globals.css` (black and white plus one green, `--ok`), with the shared `.link`, `.btn` and `.field` classes.
+- **Sections:** each uses `src/components/layout/section.tsx`. Order: About, Projects, Experience (with Education), Skills, Contact.
+- **Intro:** `src/components/layout/intro.tsx`: bug, fix, deploy, live. First visit only, any click or key skips it, off for reduced motion.
+- **Menu:** on wide screens it is drawn as a file explorer (`src/components/layout/explorer.tsx`).
+- **Projects:** "send request". Each project is a `GET /id` row; picking one opens it with a client → api → service → db trace. Set `imageUrl`, `liveUrl` and `liveLabel` in `src/data/projects.ts`.
+- **Right sidebar** (1280px and up): editor tabs for opened projects and the resume, beside a JSON view of the section being read, until a project or the assistant is opened. Smaller screens open a project in a bottom sheet or drawer.
+- **Contact:** `contact-form.tsx` has no backend; it opens a pre-filled draft in the visitor's email app (`mailto:`).
 
 ## 🤖 Floating portfolio chat (Gemini)
 
@@ -241,7 +222,7 @@ A chat widget (bottom-right, or `Ctrl/Cmd + K`) that answers questions about thi
   - Validates input (800 chars per message, last 6 turns) and rate-limits to 8 requests/minute per IP (best-effort, per serverless instance).
   - Logs server-side errors (missing key, upstream failures, guard cuts, abnormal finish reasons) to the function logs. If Google's quota is exhausted the visitor sees "the assistant is busy, try again in a minute" (HTTP 503), not a generic failure.
 
-**Availability:** the hero pill reads `personalInfo.availability` in `src/data/personal.ts` (`open` + `text`). Set `open: false` to hide it.
+**Availability:** the intro reads `personalInfo.availability` in `src/data/personal.ts` (`open` + `text`). Set `open: false` to hide it.
 
 > **Free-tier limit:** the Gemini free tier allows only about **20 requests per day per model**, and this route tries two models, so roughly 40 chat messages a day across all visitors before everyone gets the "busy" message. For a public portfolio, enable billing on the key in Google AI Studio (this chat costs very little) or the assistant will go quiet on busy days.
 
@@ -286,7 +267,7 @@ The key is **never exposed to the browser**; all Gemini calls go through the ser
 |-------|----------------|
 | Build fails | Run `npm run build` and read the error. Ensure types in `src/types/index.ts` match the data in `src/data/`. |
 | Theme not switching | Ensure `ThemeProvider` wraps the app in `layout.tsx` and `suppressHydrationWarning` is on `<html>`. |
-| LCP or performance | Use a production build (`npm run build` then `npm start`). Hero h1 and LCP paragraph should have no client boundary above them. |
+| LCP or performance | Use a production build (`npm run build` then `npm start`). The intro text should be server-rendered. |
 | Styles missing | Confirm `globals.css` is imported in `layout.tsx` and Tailwind/PostCSS are set up (`postcss.config.mjs`). |
 
 ---

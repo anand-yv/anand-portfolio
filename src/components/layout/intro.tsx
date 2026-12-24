@@ -2,103 +2,106 @@
 
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { cn } from "@/lib/utils";
 
-const GREETINGS = [
-  "Hello",
-  "नमस्ते",
-  "Hola",
-  "Bonjour",
-  "こんにちは",
-  "Ciao",
-  "안녕하세요",
-  "Hallo",
-];
+const BUG = "return user.getName();";
+const FIX = 'return user == null ? "guest" : user.getName();';
 
-const STEP_MS = 260;
-const FINAL_HOLD_MS = 650;
+/** When each beat of the story starts, in milliseconds. */
+const AT = { error: 800, fix: 1350, build: 2150, test: 2350, deploy: 2550, live: 2850, user: 3150, end: 3900 };
+const CHAR_MS = 14;
+
+const typed = (line: string, since: number) => line.slice(0, Math.max(0, Math.floor(since / CHAR_MS)));
+
+/** Holds its place from the start, so nothing shifts as the lines arrive. */
+function Line({ show, className, children }: { show: boolean; className?: string; children: React.ReactNode }) {
+  return <p className={cn("transition-opacity duration-150", !show && "opacity-0", className)}>{children}</p>;
+}
 
 /**
- * Full-screen multi-language greeting that wipes up into the page.
- * Shows once per tab session; skipped for returning visitors and reduced-motion users
- * (an inline script in <head> sets data-intro="skip" before first paint).
- * Without JS, a CSS animation hides it after a few seconds so content is never blocked.
+ * First-visit story: a bug, its fix, a deploy, and the visitor as the first user. Any click or key
+ * skips it. Returning and reduced-motion visitors never see it (an inline script in <head> sets
+ * data-intro="skip" before first paint), and without JS a CSS animation clears it.
  */
 export function Intro() {
-  const [index, setIndex] = React.useState(0);
+  const [time, setTime] = React.useState(0);
   const [done, setDone] = React.useState(false);
 
   const finish = React.useCallback(() => {
     try {
-      sessionStorage.setItem("intro-seen", "1");
+      localStorage.setItem("intro-seen", "1");
     } catch {
-      // ignore
+      // storage can be blocked; the intro then shows again next time
     }
     setDone(true);
   }, []);
 
   React.useEffect(() => {
+    if (done) return;
     if (document.documentElement.dataset.intro === "skip") {
       setDone(true);
       return;
     }
+    const start = performance.now();
+    const timer = window.setInterval(() => {
+      const elapsed = performance.now() - start;
+      setTime(elapsed);
+      if (elapsed >= AT.end) finish();
+    }, 30);
+    const onKey = (event: KeyboardEvent) => {
+      event.preventDefault();
+      finish();
+    };
     document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
     return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("keydown", onKey);
       document.documentElement.style.overflow = "";
     };
-  }, []);
+  }, [done, finish]);
 
-  React.useEffect(() => {
-    if (done) return;
-    if (index < GREETINGS.length) {
-      const t = setTimeout(() => setIndex((i) => i + 1), STEP_MS);
-      return () => clearTimeout(t);
-    }
-    const t = setTimeout(finish, FINAL_HOLD_MS);
-    return () => clearTimeout(t);
-  }, [index, done, finish]);
-
-  React.useEffect(() => {
-    if (done) document.documentElement.style.overflow = "";
-  }, [done]);
-
-  const closing = index >= GREETINGS.length;
+  const failed = time >= AT.error;
+  const fixing = time >= AT.fix;
 
   return (
     <AnimatePresence>
       {!done ? (
         <motion.div
           key="intro"
-          className="intro-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[oklch(0.15_0.006_270)] text-[oklch(0.96_0.005_95)]"
+          onClick={finish}
+          className="intro-overlay fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-background px-5 font-mono text-xs leading-7 text-muted-foreground sm:text-sm sm:leading-8"
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-          role="status"
-          aria-label="Loading"
+          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
         >
-          <div className="flex items-center gap-3 sm:gap-4">
-            <span className="size-2.5 rounded-full bg-[oklch(0.96_0.005_95)] sm:size-3" aria-hidden />
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={closing ? "closing" : GREETINGS[index]}
-                className="font-display text-5xl font-extrabold tracking-tight sm:text-7xl"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
-                transition={{ duration: 0.14 }}
-              >
-                {closing ? "I’m Anand" : GREETINGS[index]}
-              </motion.span>
-            </AnimatePresence>
+          <div aria-hidden className="w-full max-w-md">
+            <p className="text-muted-foreground/70">{"// shipping a fix…"}</p>
+            <p className={cn("whitespace-pre text-foreground", fixing && "text-muted-foreground line-through")}>
+              {typed(BUG, time)}
+              {!failed ? <span className="ml-0.5 inline-block h-3.5 w-1.5 bg-foreground align-middle" /> : null}
+            </p>
+            <Line show={failed} className="text-destructive">
+              ✕ 500 NullPointerException
+            </Line>
+            <p className="min-h-[1lh] whitespace-pre-wrap text-foreground">{typed(FIX, time - AT.fix)}</p>
+
+            <div className="mt-4 flex gap-5">
+              {(["build", "test", "deploy"] as const).map((step) => (
+                <Line key={step} show={time >= AT[step]}>
+                  {step} <span className="text-ok">✓</span>
+                </Line>
+              ))}
+            </div>
+            <Line show={time >= AT.live} className="text-ok">
+              ● live · 200 OK
+            </Line>
+            <Line show={time >= AT.user} className="text-foreground">
+              1 user online: you
+            </Line>
           </div>
 
-          <p className="absolute bottom-6 left-6 font-mono text-xs uppercase tracking-[0.2em] text-[oklch(0.96_0.005_95)]/60">
-            {String(Math.min(index + 1, GREETINGS.length)).padStart(2, "0")} / {String(GREETINGS.length).padStart(2, "0")}
-          </p>
-          <button
-            type="button"
-            onClick={finish}
-            className="absolute bottom-5 right-6 font-hand text-xl text-[oklch(0.96_0.005_95)]/70 underline decoration-dashed underline-offset-4 transition-colors hover:text-[oklch(0.96_0.005_95)]"
-          >
-            skip ›
+          <button type="button" className="link absolute bottom-5 right-6 cursor-pointer text-xs">
+            skip
           </button>
         </motion.div>
       ) : null}

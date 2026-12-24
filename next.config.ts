@@ -5,7 +5,6 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: [
       "lucide-react",
-      "@radix-ui/react-separator",
       "@radix-ui/react-slot",
       "@radix-ui/react-dialog",
     ],

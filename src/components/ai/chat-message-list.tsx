@@ -6,7 +6,6 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeSanitize from "rehype-sanitize";
 import { ArrowUpRight, Check, Copy, FileText, Mail, RotateCcw } from "lucide-react";
-import { TechChip } from "@/components/ui/tech-chip";
 import { personalInfo } from "@/data/personal";
 import { projects } from "@/data/projects";
 import type { GotoTarget } from "@/lib/chat-directives";
@@ -75,22 +74,18 @@ function ProjectMiniCard({ id }: { id: string }) {
   const project = projects.find((p) => p.id === id);
   if (!project) return null;
   return (
-    <div className="sketch-box sketch-box--sm bg-background p-3">
-      <p className="font-hand text-lg leading-none text-link">{project.category}</p>
-      <p className="mt-0.5 font-display text-sm font-bold text-foreground">{project.title}</p>
+    <div className="w-full max-w-[92%] rounded-md border p-3">
+      <p className="font-mono text-xs text-muted-foreground">{project.category}</p>
+      <p className="mt-1 text-sm font-medium text-foreground">{project.title}</p>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
-      <div className="mt-2 flex flex-wrap gap-1">
-        {project.technologies.slice(0, 3).map((t) => (
-          <TechChip key={t} tech={t} showIcon={false} className="px-1.5 py-0.5 text-[0.75rem]" />
-        ))}
-      </div>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">{project.technologies.slice(0, 3).join(" · ")}</p>
       <div className="mt-2 flex gap-3">
         {project.githubUrl ? (
           <Link
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 font-hand text-base text-foreground underline decoration-brand decoration-2 underline-offset-2 hover:text-link"
+            className="link inline-flex items-center gap-0.5 text-xs text-foreground"
           >
             Code <ArrowUpRight className="size-3" aria-hidden />
           </Link>
@@ -100,7 +95,7 @@ function ProjectMiniCard({ id }: { id: string }) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 font-hand text-base text-foreground underline decoration-brand decoration-2 underline-offset-2 hover:text-link"
+            className="link inline-flex items-center gap-0.5 text-xs text-foreground"
           >
             Live <ArrowUpRight className="size-3" aria-hidden />
           </Link>
@@ -114,7 +109,7 @@ function ActionButtons({ message, onGoto }: { message: ChatMessage; onGoto: (tar
   const hasAny = message.goto?.length || message.email || message.resume;
   if (!hasAny) return null;
   const btn =
-    "sketch-chip inline-flex items-center gap-1 bg-card px-2.5 py-1 font-hand text-lg leading-tight text-foreground transition-colors hover:bg-brand-muted";
+    "btn gap-1 px-2.5 py-1 text-xs text-foreground";
   return (
     <div className="flex flex-wrap gap-1.5">
       {message.goto?.map((t) => (
@@ -137,7 +132,7 @@ function ActionButtons({ message, onGoto }: { message: ChatMessage; onGoto: (tar
 }
 
 const markdownClasses =
-  "text-sm leading-relaxed [&_a]:underline [&_a]:decoration-brand [&_code]:rounded [&_code]:bg-background/60 [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.8em] [&_li]:my-0.5 [&_ol]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:my-1.5 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_ul]:my-1.5 [&_ul]:list-disc [&_ul]:pl-4";
+  "text-sm leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded [&_code]:bg-background [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.8em] [&_li]:my-0.5 [&_ol]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:my-1.5 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_ul]:my-1.5 [&_ul]:list-disc [&_ul]:pl-4";
 
 function MessageBubble({
   message,
@@ -159,7 +154,7 @@ function MessageBubble({
   if (isUser) {
     return (
       <div className="flex justify-end">
-        <div className="sketch-box sketch-box--sm sketch-box--brand max-w-[85%] px-3 py-2 text-sm leading-relaxed break-words">
+        <div className="max-w-[85%] rounded-md bg-foreground px-3 py-2 text-sm leading-relaxed break-words text-background">
           <p className="whitespace-pre-wrap">{message.content}</p>
         </div>
       </div>
@@ -170,8 +165,8 @@ function MessageBubble({
     <div className="flex flex-col items-start gap-2">
       <div
         className={cn(
-          "sketch-box sketch-box--sm max-w-[92%] px-3 py-2 break-words",
-          message.error ? "border-destructive" : "sketch-box--muted text-foreground"
+          "max-w-[92%] rounded-md border px-3 py-2 break-words",
+          message.error ? "border-destructive" : "bg-card text-foreground"
         )}
       >
         {message.isLoading ? (
@@ -183,7 +178,7 @@ function MessageBubble({
               type="button"
               onClick={() => onRetry(message.id)}
               disabled={busy}
-              className="inline-flex items-center gap-1 font-hand text-lg leading-none text-link underline underline-offset-2 disabled:opacity-50"
+              className="link inline-flex items-center gap-1 disabled:opacity-50"
             >
               <RotateCcw className="size-3.5" aria-hidden /> try again
             </button>
@@ -208,7 +203,7 @@ function MessageBubble({
                   key={s}
                   type="button"
                   onClick={() => onSend(s)}
-                  className="sketch-chip bg-background px-2.5 py-0.5 text-left text-xs text-foreground transition-colors hover:bg-brand-muted"
+                  className="btn px-2.5 py-1 text-left text-xs font-normal"
                 >
                   {s}
                 </button>
@@ -246,14 +241,14 @@ export function ChatMessageList({
   return (
     <div
       ref={scrollRef}
-      className="resume-modal-scroll min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto px-4 py-4"
+      className="scroll-contain min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto px-4 py-4"
       role="log"
       aria-live="polite"
       aria-relevant="additions"
     >
       {showWelcome ? (
         <div className="space-y-3">
-          <div className="sketch-box sketch-box--sm sketch-box--muted max-w-[92%] px-3 py-2 text-sm leading-relaxed text-foreground">
+          <div className="max-w-[92%] rounded-md border bg-card px-3 py-2 text-sm leading-relaxed text-foreground">
             <p>
               Hi! I&apos;m Anand&apos;s portfolio assistant. Ask me about his projects, skills, experience, or
               how to get in touch.
@@ -266,7 +261,7 @@ export function ChatMessageList({
                 type="button"
                 onClick={() => onSend(prompt)}
                 disabled={busy}
-                className="sketch-chip bg-background px-2.5 py-1 text-left text-xs text-foreground transition-colors hover:bg-brand-muted disabled:opacity-50"
+                className="btn px-2.5 py-1 text-left text-xs font-normal"
               >
                 {prompt}
               </button>

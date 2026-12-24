@@ -1,7 +1,7 @@
 import { projects } from "@/data/projects";
 
 /** Sections the assistant is allowed to scroll the page to. */
-export const GOTO_TARGETS = ["about", "skills", "projects", "experience", "education", "contact"] as const;
+const GOTO_TARGETS = ["about", "skills", "projects", "experience", "education", "contact"] as const;
 export type GotoTarget = (typeof GOTO_TARGETS)[number];
 
 export type ParsedAnswer = {

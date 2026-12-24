@@ -16,7 +16,7 @@ export function SmoothScroll() {
       lerp: 0.1,
       // Scrollable boxes inside the page (chat, resume) keep their own scrolling.
       allowNestedScroll: true,
-      // Leave the wheel alone if something already handled it (project cards, dialogs) or the page is locked (intro).
+      // Leave the wheel alone if something already handled it or the page is locked (intro, dialogs).
       virtualScroll: ({ event }) =>
         !event.defaultPrevented &&
         document.documentElement.style.overflow !== "hidden" &&
