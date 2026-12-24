@@ -44,7 +44,7 @@ anand-portfolio/
 │   │   ├── layout.tsx           # Fonts, metadata, providers, Navbar, chat
 │   │   ├── page.tsx             # Home page: composes all sections
 │   │   ├── globals.css          # Tailwind, design tokens, theme variables
-│   │   ├── icon.png             # Favicon
+│   │   ├── icon.svg             # Favicon
 │   │   └── api/portfolio-chat/route.ts  # Gemini chat endpoint (server)
 │   │
 │   ├── components/
