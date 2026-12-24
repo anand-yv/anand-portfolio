@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+import { useChat } from "@/lib/chat-context";
 import { personalInfo } from "@/data/personal";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +27,7 @@ const SPY: [string, NavId][] = [
   ["contact", "contact"],
 ];
 
-function useActiveSection() {
+export function useActiveSection() {
   const [active, setActive] = React.useState<NavId>("about");
 
   React.useEffect(() => {
@@ -94,6 +95,7 @@ function NavList({ active, onNavigate, itemClassName }: { active: NavId; onNavig
 
 export function Navbar() {
   const active = useActiveSection();
+  const { openChat } = useChat();
   const [menuOpen, setMenuOpen] = React.useState(false);
   const menuButton = React.useRef<HTMLButtonElement>(null);
   const closeMenu = () => setMenuOpen(false);
@@ -126,6 +128,17 @@ export function Navbar() {
             {personalInfo.name}
           </a>
           <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
+                openChat();
+              }}
+              aria-label="Open portfolio chat"
+              className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <MessageCircle className="size-4" aria-hidden />
+            </button>
             <ThemeToggle />
             <button
               ref={menuButton}

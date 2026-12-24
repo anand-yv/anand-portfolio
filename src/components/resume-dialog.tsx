@@ -89,7 +89,6 @@ export function ResumeDialog({ children }: ResumeDialogProps) {
     <Dialog onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent
-        showCloseButton={false}
         // sm:max-w-* is needed: DialogContent sets sm:max-w-lg, which beats a plain max-w-*.
         className="flex max-h-[90vh] max-w-[calc(100%-2rem)] flex-col gap-0 overflow-hidden rounded-lg p-0 sm:max-w-4xl"
       >

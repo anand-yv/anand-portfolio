@@ -20,8 +20,14 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={cn("relative scroll-mt-20 py-12", className)}>
-      <span aria-hidden className="mb-2 block font-mono text-xs text-muted-foreground sm:absolute sm:-left-10 sm:top-[3.2rem] sm:mb-0">
+    <section id={id} className={cn("relative scroll-mt-20 py-8 sm:py-12", className)}>
+      <span
+        aria-hidden
+        className={cn(
+          "font-mono text-xs leading-5 text-muted-foreground sm:absolute sm:-left-10 sm:top-[3.2rem]",
+          title ? "float-left mr-3 sm:float-none sm:mr-0" : "hidden sm:block"
+        )}
+      >
         {index}
       </span>
       {title ? <h2 className="mb-6 text-sm font-medium text-muted-foreground">{title}</h2> : null}

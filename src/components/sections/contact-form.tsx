@@ -4,7 +4,7 @@ import * as React from "react";
 import { personalInfo } from "@/data/personal";
 
 /** Builds the mailto: link the form opens. No backend: it hands off to the visitor's mail app. */
-export function buildMailto(email: string, from: { name: string; email: string; message: string }) {
+function buildMailto(email: string, from: { name: string; email: string; message: string }) {
   const name = from.name.trim();
   const subject = name ? `Hello Anand, it's ${name}` : "Hello Anand";
   const body = [from.message.trim(), "", `— ${name || "Sent from your portfolio"}${from.email.trim() ? ` (${from.email.trim()})` : ""}`].join("\n");

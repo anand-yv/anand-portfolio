@@ -6,7 +6,6 @@ import { ChatProvider } from "@/lib/chat-context";
 import { Navbar } from "@/components/layout/navbar";
 import { PortfolioChatDynamic } from "@/components/ai/portfolio-chat-dynamic";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
-import { Intro } from "@/components/layout/intro";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -75,14 +74,6 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'try{if(sessionStorage.getItem("intro-seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="skip"}catch(e){}',
-          }}
-        />
-      </head>
       <body
         className="antialiased"
         suppressHydrationWarning
@@ -94,7 +85,6 @@ export default function RootLayout({
         >
           <ChatProvider>
             <SmoothScroll />
-            <Intro />
             <Navbar />
             <main className="pt-14 lg:pt-0">{children}</main>
             <PortfolioChatDynamic />

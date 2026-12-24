@@ -44,11 +44,11 @@ export function PortfolioChat() {
   const inputRef = React.useRef<HTMLInputElement | null>(null);
 
   // Phones get a bottom sheet, mid-size screens a box that grows out of the button, and wide
-  // screens show it in the right sidebar.
+  // screens show it in the right sidebar, rising from the input docked there.
   const matches = (query: string) => typeof window !== "undefined" && window.matchMedia(query).matches;
   const phone = matches("(max-width: 639px)");
   const wide = matches("(min-width: 1280px)");
-  const hidden = phone ? { y: "100%" } : wide ? { x: "100%" } : { opacity: 0, scale: 0.92, y: 8 };
+  const hidden = phone ? { y: "100%" } : wide ? { opacity: 0, y: 24 } : { opacity: 0, scale: 0.92, y: 8 };
 
   // Focus once the panel has settled, so nothing moves under the animation. Not on touch screens,
   // where it would throw the keyboard over the starter questions.
@@ -87,6 +87,18 @@ export function PortfolioChat() {
         ) : null}
       </AnimatePresence>
 
+      {/* wide screens: no floating button, just a prompt at the foot of the sidebar that opens the assistant */}
+      <div className="fixed bottom-0 right-0 z-40 hidden w-[26rem] border-l border-t bg-background px-8 py-4 xl:block 2xl:w-[36rem] 2xl:px-12">
+        <button
+          type="button"
+          onClick={openChat}
+          className="field flex cursor-pointer items-center justify-between gap-3 text-left text-muted-foreground transition-colors hover:border-foreground"
+        >
+          Ask about my work…
+          <span className="font-mono text-xs">⌘K</span>
+        </button>
+      </div>
+
       <div
         className="fixed z-[60] bottom-4 right-4 sm:bottom-6 sm:right-6 pb-[env(safe-area-inset-bottom)] flex flex-col items-end [body[data-scroll-locked]_&]:hidden"
         aria-label="Portfolio chat"
@@ -101,8 +113,8 @@ export function PortfolioChat() {
               aria-modal={!wide}
               aria-labelledby="portfolio-chat-title"
               initial={reduced ? false : hidden}
-              animate={{ opacity: 1, scale: 1, x: 0, y: 0, transition: { duration: phone || wide ? 0.32 : 0.22, ease: [0.22, 1, 0.36, 1] } }}
-              exit={reduced ? undefined : { ...hidden, transition: { duration: phone || wide ? 0.24 : 0.14, ease: [0.4, 0, 1, 1] } }}
+              animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: phone ? 0.32 : 0.22, ease: [0.22, 1, 0.36, 1] } }}
+              exit={reduced ? undefined : { ...hidden, transition: { duration: phone ? 0.22 : 0.14, ease: [0.4, 0, 1, 1] } }}
               onAnimationComplete={focusInput}
             >
               <header className="flex shrink-0 items-center justify-between gap-2 border-b px-4 py-3">
@@ -134,7 +146,7 @@ export function PortfolioChat() {
                     size="icon-sm"
                     onClick={closeChat}
                     aria-label="Close chat"
-                    title="Close"
+                    title="Back to the project"
                   >
                     <X className="size-4" />
                   </Button>
@@ -186,7 +198,7 @@ export function PortfolioChat() {
           ) : null}
         </AnimatePresence>
 
-        <motion.div whileTap={reduced ? undefined : { scale: 0.94 }} className={isOpen ? "xl:hidden" : undefined}>
+        <motion.div whileTap={reduced ? undefined : { scale: 0.94 }} className="hidden lg:block xl:hidden">
           <Button
             type="button"
             variant="outline"

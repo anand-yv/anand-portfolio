@@ -57,7 +57,7 @@ export function Contact() {
             </a>
           ) : null
         )}
-        <button type="button" onClick={openChat} className="btn">
+        <button type="button" onClick={openChat} className="link cursor-pointer">
           Ask the assistant
         </button>
       </div>

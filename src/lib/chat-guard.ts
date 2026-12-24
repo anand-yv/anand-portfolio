@@ -21,7 +21,7 @@ export function sanitizeInput(raw: string, max = 800): string {
     .slice(0, max);
 }
 
-export type GuardKind = "injection" | "secrets" | "how-it-works" | "identity";
+type GuardKind = "injection" | "secrets" | "how-it-works" | "identity";
 
 export type GuardResult = { kind: "ok" } | { kind: GuardKind; reply: string };
 
@@ -95,7 +95,7 @@ const LEAK: RegExp[] = [
   /\b(in|from|within) my (data|profile|context|files?|database|knowledge base)\b/i, // not "in the database": projects store data in databases
 ];
 
-export const LEAK_REDIRECT =
+const LEAK_REDIRECT =
   "That's about how I work behind the scenes, which I can't get into. I'm happy to talk about Anand's projects, skills or experience instead.";
 
 /**
