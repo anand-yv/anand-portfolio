@@ -5,7 +5,7 @@ import * as React from "react";
  * the active colour palette (the old standalone SVG files had fixed pastel colours).
  * Replace by setting `imageUrl` on a project to a real screenshot.
  */
-export type ProjectArtKind = "flight" | "video" | "trend" | "health";
+export type ProjectArtKind = "flight" | "video" | "trend";
 
 const INK = "#1c1b2e";
 const PAPER = "#fffdf6";
@@ -93,21 +93,6 @@ const ART: Record<ProjectArtKind, () => React.ReactElement> = {
       <rect x="410" y="254" width="182" height="40" rx="8" />
       <path d="M426 274 H480" />
       <rect x="410" y="308" width="182" height="32" rx="8" style={pop} />
-    </Frame>
-  ),
-  health: () => (
-    <Frame>
-      <path d="M232 262 C 140 200, 168 118, 232 150 C 296 118, 324 200, 232 262 Z" style={pop} />
-      <path d="M120 200 H188 L206 168 L230 238 L252 190 L268 200 H344" strokeWidth="4" />
-      <rect x="404" y="92" width="188" height="48" rx="12" style={pop} />
-      <path d="M424 116 H540" />
-      <rect x="430" y="156" width="162" height="48" rx="12" />
-      <path d="M450 180 H560" />
-      <rect x="404" y="220" width="188" height="48" rx="12" style={pop} />
-      <path d="M424 244 H520" />
-      <rect x="52" y="300" width="360" height="40" rx="10" />
-      <path d="M72 320 H260" />
-      <circle cx="384" cy="320" r="10" style={pop} />
     </Frame>
   ),
 };

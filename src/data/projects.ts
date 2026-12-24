@@ -18,7 +18,6 @@ export const projects: Project[] = [
     imageUrl: "/projects/tinycommand.png",
     liveUrl: "https://tinycommand.com/",
     liveLabel: "Visit site",
-    rotation: -1,
     accent: 1,
   },
   {
@@ -38,7 +37,6 @@ export const projects: Project[] = [
     imageUrl: "/projects/frank-ross.png",
     liveUrl: "https://frankrosspharmacy.com/",
     liveLabel: "Visit site",
-    rotation: 1,
     accent: 4,
   },
   {
@@ -59,7 +57,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/anand-yv/retain",
     imageUrl: "/projects/retain.png",
     liveUrl: "https://retain-info.vercel.app",
-    rotation: -0.8,
     accent: 3,
   },
   {
@@ -78,9 +75,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/anand-yv/Health-Assist-AI",
     imageUrl: "/projects/health-assist-ai.png",
-    art: "health",
     liveUrl: "https://anand-yv.github.io/Health-Assist-AI/",
-    rotation: 1,
     accent: 4,
   },
   {
@@ -102,7 +97,6 @@ export const projects: Project[] = [
     imageUrl: "/projects/screen-pulse.png",
     liveUrl: "https://github.com/anand-yv/screen-pulse/releases/latest",
     liveLabel: "Download APK",
-    rotation: 1.2,
     accent: 2,
   },
   {
@@ -123,7 +117,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/anand-yv/Flight-Booking-System",
     // TODO: set imageUrl to a real screenshot (it replaces `art`) and add a liveUrl once there is a real demo.
     art: "flight",
-    rotation: -1,
     accent: 1,
   },
   {
@@ -144,7 +137,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/anand-yv/EngageVid",
     // TODO: set imageUrl to a real screenshot (it replaces `art`) and add a liveUrl once there is a real demo.
     art: "video",
-    rotation: 1.2,
     accent: 2,
   },
   {
@@ -165,7 +157,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/anand-yv/twitter-trend-scrapper",
     // TODO: set imageUrl to a real screenshot (it replaces `art`) and add a liveUrl once there is a real demo.
     art: "trend",
-    rotation: -1.4,
     accent: 3,
   },
 ];

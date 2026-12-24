@@ -8,23 +8,18 @@ import { cn } from "@/lib/utils";
 
 type MotionRevealProps = Omit<HTMLMotionProps<"div">, "children"> & {
   children: React.ReactNode;
-  delay?: number;
   delayMs?: number;
-  visibleByDefault?: boolean;
 };
 
 export function MotionReveal({
   className,
   children,
-  delay,
   delayMs = 0,
-  visibleByDefault = false,
   ...props
 }: MotionRevealProps) {
-  const delaySeconds = delay ?? delayMs / 1000;
   const reduced = useReducedMotion();
 
-  if (reduced || visibleByDefault) {
+  if (reduced) {
     return <div className={className}>{children}</div>;
   }
 
@@ -38,7 +33,7 @@ export function MotionReveal({
         type: "spring",
         stiffness: 100,
         damping: 20,
-        delay: delaySeconds,
+        delay: delayMs / 1000,
       }}
       {...props}
     >

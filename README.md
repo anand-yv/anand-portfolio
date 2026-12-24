@@ -53,14 +53,14 @@ anand-portfolio/
 │   │   │   ├── portfolio-chat-dynamic.tsx   # next/dynamic loader
 │   │   │   ├── chat-message-list.tsx
 │   │   │   └── use-portfolio-chat.ts        # State, history, API calls
-│   │   ├── layout/              # navbar, section-wrapper, theme-toggle
-│   │   ├── motion/              # reveal, motion-reveal, stagger, scroll-progress(+dynamic)
+│   │   ├── layout/              # navbar, footer, intro, palette-menu, smooth-scroll,
+│   │   │                        # section-wrapper, theme-toggle
+│   │   ├── motion/              # reveal, motion-reveal, stagger, marker, animated-heading
 │   │   ├── sections/            # hero (+ atmosphere, motion, showcase, tagline, cta),
-│   │   │                        # about, skills (+ skill-layer-card), projects,
-│   │   │                        # experience, education, contact
-│   │   │                        # (+ contact-channel-card, contact-chat-cta), section-header
-│   │   ├── ui/                  # badge, button, card, dialog, project-card,
-│   │   │                        # separator, skeleton, tech-chip, timeline, toast, typing-text
+│   │   │                        # about, journey, projects (+ view, fan, grid),
+│   │   │                        # skills (+ sticker-sheet, skill-icon), contact (+ postcard),
+│   │   │                        # section-header, sfx, speed-lines
+│   │   ├── ui/                  # button, dialog, project-art, tech-chip, timeline, typing-text
 │   │   └── resume-dialog.tsx    # Resume PDF modal
 │   │
 │   ├── data/                    # Content: personal, about, projects, experience, skills, education
@@ -80,8 +80,8 @@ anand-portfolio/
 - **`app/`** — Routes and root layout. One page (`page.tsx`) that composes sections.
 - **`components/layout/`** — Navbar, section wrapper, theme toggle. Shared across the app.
 - **`components/sections/`** — One component per block on the page (Hero, About, Skills, etc.).
-- **`components/ui/`** — Buttons, cards, dialogs, badges, etc. Reusable and/or from shadcn.
-- **`components/motion/`** — Scroll reveal, stagger and scroll-progress animations.
+- **`components/ui/`** — Buttons, dialogs, chips, timelines, etc. Reusable and/or from shadcn.
+- **`components/motion/`** — Scroll reveal, stagger and heading animations.
 - **`components/ai/`** — Floating chat widget.
 - **`data/`** — All copy and structured content. Edit here to change what the site says.
 - **`lib/`** — Utilities and providers (e.g. `cn`, ThemeProvider).
@@ -99,8 +99,8 @@ anand-portfolio/
 
 ### Server vs client components
 
-- **Server Components** (default in App Router): Sections (Hero, About, Skills, Projects, Experience, Education, Contact), SectionWrapper, SectionHeader. They render on the server and send no JS for that tree.
-- **Client Components** (`"use client"`): Only where needed — ThemeProvider, Navbar, ThemeToggle, Reveal, HeroTagline, HeroCta, PortfolioChat, ProjectCard, TypingText, TechChip, Dialog, etc. This keeps the initial bundle smaller and improves LCP.
+- **Server Components** (default in App Router): Sections (Hero, About, Journey, Projects, Skills, Contact), SectionWrapper, SectionHeader. They render on the server and send no JS for that tree.
+- **Client Components** (`"use client"`): Only where needed — ThemeProvider, Navbar, ThemeToggle, Reveal, HeroTagline, HeroCta, PortfolioChat, ProjectsFan, TypingText, TechChip, Dialog, etc. This keeps the initial bundle smaller and improves LCP.
 
 ### Data flow
 
@@ -136,7 +136,7 @@ These are the main performance and UX decisions. Useful for learning how a produ
 
 ### 4. 👁️ Reveal and above-the-fold content
 
-- **Reveal** supports **`visibleByDefault`**. For the first hero blocks (e.g. h1, tagline, LCP paragraph), we either don’t wrap them in Reveal or use `visibleByDefault` so they are visible on first paint and don’t wait for IntersectionObserver. Other sections use Reveal for scroll-in effect without blocking LCP.
+- The hero heading and LCP paragraph are not wrapped in **Reveal**, so they are visible on first paint. Other sections use Reveal for a scroll-in effect without blocking LCP.
 
 ### 5. 🌓 Theme and hydration
 
@@ -223,8 +223,7 @@ If you add environment variables (for example, `GEMINI_API_KEY` for the floating
 - **Type scale:** the small Tailwind sizes are overridden at the top of `src/app/globals.css` (`--text-xs` … `--text-xl`) because the defaults are too small at a 13px root (xs was about 9.8px, sm about 11.4px). Raise or lower those five values to resize text inside cards, chips and timelines without touching spacing or headings.
 - **UI scale:** the whole site is sized in `rem`, so the two `html { font-size }` values in `globals.css` (14px mobile, 13px desktop) scale everything at once.
 - **About:** `src/components/sections/about.tsx`: a highlighted statement beside a "quick facts" card, built from `src/data/about.ts` and your experience/education data.
-- **Cursor:** `src/components/layout/cursor-fx.tsx` draws a dot on the pointer, a ring that follows with a soft lag, and a tapered comet trail. The ring grows over links and buttons, and becomes a labelled sticker over any element with a `data-cursor="..."` attribute (the project cards use `drag`, `flip`, `view` and `back`). Add `data-cursor="word"` to any element to give it a label. Mouse only (not touch), skipped for reduced motion, native cursor kept over text fields, and paused while the resume dialog is open. The footer switch (`cursor-toggle.tsx`) turns it off; the choice is saved in `localStorage`. To remove it entirely, delete `<CursorFx />` and `<CursorToggle />` and the cursor block at the end of `globals.css`.
-- **Skills:** `src/components/sections/skill-sticker-sheet.tsx` shows each skill as a colour-coded sticker on one sheet. The legend filters by layer (click again to reset). It is built from `skills` and `skillLayers` in `src/data/skills.ts`; the `proficiency` field there is deliberately not shown. Sticker colours come from the `--pop-1..4` tokens, so palettes recolour them. Each sticker has an icon from `src/components/sections/skill-icon.tsx`: brand logos from the `simple-icons` package (single-colour, drawn in the text colour; only the imported ones reach the browser) and Lucide line icons for concepts such as REST API. To add a logo, import it from `simple-icons` and add the skill name to the `BRAND` map; skills not listed fall back to a wrench icon.
+- **Skills:** `src/components/sections/skill-sticker-sheet.tsx` shows each skill as a colour-coded sticker on one sheet. The legend filters by layer (click again to reset). It is built from `skills` and `skillLayers` in `src/data/skills.ts`; no proficiency levels are shown. Sticker colours come from the `--pop-1..4` tokens, so palettes recolour them. Each sticker has an icon from `src/components/sections/skill-icon.tsx`: brand logos from the `simple-icons` package (single-colour, drawn in the text colour; only the imported ones reach the browser) and Lucide line icons for concepts such as REST API. To add a logo, import it from `simple-icons` and add the skill name to the `BRAND` map; skills not listed fall back to a wrench icon.
 - **Contact:** `src/components/sections/postcard.tsx` is a postcard with a compose form. There is no backend: "send it" opens a pre-filled draft in the visitor's email app (`mailto:`), and the email address can be copied.
 - **Section order:** About, Experience & Education (`journey.tsx`), Projects, Skills, Contact.
 
