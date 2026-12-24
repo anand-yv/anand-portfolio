@@ -108,3 +108,19 @@
 .scroll-contain {
   overscroll-behavior: contain;
 }
+
+/* ---- Intro overlay: skip rule + no-JS fallback ---- */
+html[data-intro="skip"] .intro-overlay {
+  display: none;
+}
+
+.intro-overlay {
+  animation: intro-fallback 0.01s 8s forwards;
+}
+
+@keyframes intro-fallback {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
