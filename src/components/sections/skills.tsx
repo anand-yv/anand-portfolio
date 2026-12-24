@@ -1,22 +1,21 @@
-import { SectionWrapper } from "@/components/layout/section-wrapper";
-import { Reveal } from "@/components/motion/reveal";
-import { SectionHeader } from "@/components/sections/section-header";
-import { SkillStickerSheet } from "@/components/sections/skill-sticker-sheet";
-import { skillLayers, skills } from "@/data/skills";
+import { Section } from "@/components/layout/section";
+import { groupSkillsByCategory, skillLayers, skills } from "@/data/skills";
 
 export function Skills() {
+  const grouped = groupSkillsByCategory(skills);
+
   return (
-    <SectionWrapper id="skills" width="wide">
-      <Reveal>
-        <SectionHeader
-          index="04"
-          label="skills"
-          title="What I build with"
-        />
-      </Reveal>
-      <Reveal delayMs={60} className="mt-8">
-        <SkillStickerSheet skills={skills} layers={skillLayers} />
-      </Reveal>
-    </SectionWrapper>
+    <Section id="skills" index="04" title="Skills">
+      <dl className="space-y-4 text-sm">
+        {skillLayers.map((layer) => (
+          <div key={layer.id} className="grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4">
+            <dt className="text-muted-foreground">{layer.title}</dt>
+            <dd className="leading-relaxed">
+              {(grouped.get(layer.category) ?? []).map((skill) => skill.name).join(", ")}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
   );
 }

@@ -4,453 +4,109 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Design base: one narrow column, two fonts (Geist, Geist Mono), ink on paper, one green for "ok". */
 :root {
-  --nav-height: 3.5rem;
-}
-
-/* Global UI scale: almost everything is in rem, so this one value scales the whole site.
-   Browser default is 16px; tune these two numbers to make the UI bigger or smaller. */
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 1024px) {
-  html {
-    font-size: 13px;
-  }
-}
-
-@theme inline {
-  /* Type scale: the default xs/sm are too small once the root is 13px (about 9.8px / 11.4px), and
-     most card, chip and timeline text uses them. Only the small sizes are raised; headings and
-     spacing are unchanged. */
-  --text-xs: 0.9rem;
-  --text-xs--line-height: 1.45;
-  --text-sm: 1.02rem;
-  --text-sm--line-height: 1.55;
-  --text-base: 1.1rem;
-  --text-base--line-height: 1.6;
-  --text-lg: 1.2rem;
-  --text-lg--line-height: 1.5;
-  --text-xl: 1.32rem;
-  --text-xl--line-height: 1.4;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-ink: var(--ink);
-  --color-link: var(--link);
-  --color-pop-1: var(--pop-1);
-  --color-pop-2: var(--pop-2);
-  --color-pop-3: var(--pop-3);
-  --color-pop-4: var(--pop-4);
-  --font-hand: var(--font-caveat);
-  --font-display: var(--font-bricolage);
-  --color-brand: var(--brand);
-  --color-brand-foreground: var(--brand-foreground);
-  --color-brand-muted: var(--brand-muted);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-}
-
-:root {
-  --radius: 0.625rem;
-  --link: oklch(0.45 0.2 268);
-  --marker: oklch(0.9 0.17 100 / 0.85);
-  --pop-1: oklch(0.9 0.16 98);
-  --pop-2: oklch(0.8 0.13 12);
-  --pop-3: oklch(0.86 0.12 165);
-  --pop-4: oklch(0.82 0.1 240);
-  --ink: oklch(0.19 0.02 270);
-  --background: oklch(0.975 0.012 95);
-  --foreground: oklch(0.19 0.02 270);
-  --card: oklch(0.992 0.008 95);
-  --card-foreground: oklch(0.19 0.02 270);
-  --popover: oklch(0.992 0.008 95);
-  --popover-foreground: oklch(0.19 0.02 270);
-  --primary: oklch(0.19 0.02 270);
-  --primary-foreground: oklch(0.99 0.008 95);
-  --secondary: oklch(0.94 0.014 95);
-  --secondary-foreground: oklch(0.28 0.02 270);
-  --muted: oklch(0.94 0.014 95);
-  --muted-foreground: oklch(0.44 0.02 270);
-  --accent: oklch(0.94 0.014 95);
-  --accent-foreground: oklch(0.19 0.02 270);
-  --brand: oklch(0.9 0.17 100);
-  --brand-foreground: oklch(0.19 0.02 270);
-  --brand-muted: oklch(0.9 0.17 100 / 0.3);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.86 0.015 95);
-  --input: oklch(0.86 0.015 95);
-  --ring: oklch(0.45 0.2 268 / 0.5);
+  --radius: 0.375rem;
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(0.975 0 0);
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --border: oklch(0.9 0 0);
+  --ring: oklch(0.55 0 0);
+  --ok: oklch(0.55 0.16 145);
+  --destructive: oklch(0.55 0.22 27);
 }
 
 .dark {
-  --link: oklch(0.93 0.2 112);
-  --marker: oklch(0.93 0.2 112 / 0.28);
-  --pop-1: oklch(0.86 0.17 105);
-  --pop-2: oklch(0.72 0.16 10);
-  --pop-3: oklch(0.78 0.13 165);
-  --pop-4: oklch(0.74 0.11 240);
-  --ink: oklch(0.94 0.008 95);
-  --background: oklch(0.15 0.006 270);
-  --foreground: oklch(0.96 0.005 95);
-  --card: oklch(0.2 0.008 270);
-  --card-foreground: oklch(0.96 0.005 95);
-  --popover: oklch(0.2 0.008 270);
-  --popover-foreground: oklch(0.96 0.005 95);
-  --primary: oklch(0.96 0.005 95);
-  --primary-foreground: oklch(0.16 0.006 270);
-  --secondary: oklch(0.25 0.008 270);
-  --secondary-foreground: oklch(0.92 0.005 95);
-  --muted: oklch(0.25 0.008 270);
-  --muted-foreground: oklch(0.7 0.01 270);
-  --accent: oklch(0.25 0.008 270);
-  --accent-foreground: oklch(0.96 0.005 95);
-  --brand: oklch(0.93 0.2 112);
-  --brand-foreground: oklch(0.16 0.006 270);
-  --brand-muted: oklch(0.93 0.2 112 / 0.14);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 14%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.93 0.2 112 / 0.5);
+  color-scheme: dark;
+  --background: oklch(0.155 0 0);
+  --foreground: oklch(0.94 0 0);
+  --card: oklch(0.19 0 0);
+  --muted: oklch(0.24 0 0);
+  --muted-foreground: oklch(0.69 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --ring: oklch(0.65 0 0);
+  --ok: oklch(0.76 0.17 145);
+  --destructive: oklch(0.7 0.19 22);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+  --color-ok: var(--ok);
+  --color-destructive: var(--destructive);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  html {
-    scroll-behavior: smooth;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
   body {
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "kern" 1, "liga" 1;
-    transition: background-color 0.35s ease, color 0.35s ease;
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.02em;
-  }
-  ::selection {
-    background: color-mix(in oklch, var(--brand) 55%, transparent);
-    color: var(--foreground);
-  }
-  /* Normal arrow everywhere (the browser would otherwise show a hand over links). */
-  a,
-  [role="button"],
-  button,
-  summary,
-  label {
-    cursor: default;
   }
 }
 
-/* Hero atmosphere — faint graph-paper grid that fades toward the edges */
-.hero-atmosphere {
-  overflow: hidden;
-}
-
-.hero-atmosphere__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, oklch(0.4 0.02 270 / 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.4 0.02 270 / 0.09) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 110% 90% at 50% 35%, black 25%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 110% 90% at 50% 35%, black 25%, transparent 78%);
-}
-
-.dark .hero-atmosphere__grid {
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.06) 1px, transparent 1px);
-}
-
-/* Fade hero section into page background at bottom */
-#hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: min(40%, 14rem);
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    var(--background) 100%
-  );
-  z-index: 0;
-}
-
-/* Hand-drawn box: ink outline, slightly wobbly corners, hard offset shadow.
-   Unlayered on purpose so it wins over Tailwind's rounded-* utilities. */
-.sketch-box {
-  background-color: var(--card);
-  border: 2px solid var(--ink);
-  border-radius: 14px 6px 16px 5px / 6px 16px 5px 14px;
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.sketch-box--sm {
-  border-width: 1.5px;
-  border-radius: 9px 4px 10px 4px / 4px 10px 4px 9px;
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.sketch-box--accent {
-  background-color: var(--brand-muted);
-  box-shadow: 3px 3px 0 var(--brand);
-}
-
-.sketch-chip {
-  border: 1.5px solid color-mix(in oklch, var(--ink) 70%, transparent);
-  border-radius: 8px 3px 9px 3px / 3px 9px 3px 8px;
-}
-
-.sketch-btn {
-  border: 2px solid var(--ink);
-  border-radius: 10px 4px 11px 4px / 4px 11px 4px 10px;
-  box-shadow: 3px 3px 0 var(--ink);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-
-.sketch-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.sketch-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
-}
-
-/* Slightly tilted card that straightens on hover */
-.sketch-tilt {
-  transform: rotate(var(--tilt, 0deg));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .sketch-tilt:hover {
-    transform: rotate(0deg) translateY(-4px);
-    box-shadow: 6px 6px 0 var(--ink);
+@layer components {
+  /* underlined inline link */
+  .link {
+    @apply underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-foreground bg-foreground text-background hover:bg-foreground/85;
+  }
+  .field {
+    @apply w-full rounded-md border bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-foreground;
   }
 }
 
-/* Strip of "tape" holding a card/photo */
-.sketch-tape {
-  position: absolute;
-  top: -0.7rem;
-  left: 50%;
-  width: 4.5rem;
-  height: 1.4rem;
-  transform: translateX(-50%) rotate(-3deg);
-  background: color-mix(in oklch, var(--brand) 75%, transparent);
-  border: 1px solid color-mix(in oklch, var(--ink) 35%, transparent);
-  z-index: 2;
+/* Thin scrollbars in the theme's own greys, without the up and down buttons. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
-
-/* Hand-drawn underline that draws itself (path needs pathLength="1") */
-.sketch-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: sketch-draw 0.9s 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--border);
 }
-
-@keyframes sketch-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+::-webkit-scrollbar-button {
+  display: none;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .sketch-draw {
-    animation: none;
-    stroke-dashoffset: 0;
+/* Firefox has no such selectors (and Chrome would ignore them if these were set there). */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
   }
 }
 
 /* Inner scrollers (chat messages, resume dialog) never pass their scroll on to the page behind. */
-.resume-modal-scroll {
+.scroll-contain {
   overscroll-behavior: contain;
-}
-
-.typing-cursor {
-  display: inline-block;
-  margin-left: 1px;
-  animation: blink 1.1s step-end infinite;
-  opacity: 0.65;
-}
-
-@keyframes blink {
-  0%,
-  50% {
-    opacity: 0.65;
-  }
-  51%,
-  100% {
-    opacity: 0.15;
-  }
-}
-
-/* ---- Sketch modifiers (defined after .sketch-box so they win) ---- */
-.sketch-box--brand {
-  background-color: var(--brand);
-  color: var(--brand-foreground);
-}
-
-.sketch-box--muted {
-  background-color: var(--muted);
-}
-
-.sketch-tape--sm {
-  width: 3rem;
-  height: 1rem;
-  top: -0.5rem;
-}
-
-/* ---- Marker highlight (animated by <Marker>) ---- */
-.marker {
-  background-image: linear-gradient(
-    var(--marker),
-    var(--marker)
-  );
-  background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 42%;
-  padding: 0 0.12em;
-  margin: 0 -0.12em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* ---- Floating doodles ---- */
-.doodle-spin {
-  animation: doodle-spin 22s linear infinite;
-}
-
-@keyframes doodle-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .doodle-spin {
-    animation: none;
-  }
-}
-
-/* ---- FAB wiggle ---- */
-@keyframes fab-wiggle {
-  0%,
-  86%,
-  100% {
-    transform: rotate(0deg);
-  }
-  90% {
-    transform: rotate(-9deg);
-  }
-  94% {
-    transform: rotate(8deg);
-  }
-  97% {
-    transform: rotate(-4deg);
-  }
-}
-
-.fab-wiggle {
-  animation: fab-wiggle 5s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fab-wiggle {
-    animation: none;
-  }
-}
-
-/* ---- Anime / manga-inspired accents (kept small on purpose) ---- */
-.speed-lines {
-  color: var(--ink);
-  opacity: 0.12;
-  mask-image: radial-gradient(circle, transparent 22%, black 38%, transparent 74%);
-  -webkit-mask-image: radial-gradient(circle, transparent 22%, black 38%, transparent 74%);
-  animation: speed-burst 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
-}
-
-@keyframes speed-burst {
-  0% {
-    transform: scale(0.35) rotate(-6deg);
-    opacity: 0;
-  }
-  35% {
-    transform: scale(1.05) rotate(0deg);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.12;
-  }
-}
-
-.halftone {
-  background-image: radial-gradient(circle, currentColor 1.3px, transparent 1.7px);
-  background-size: 9px 9px;
-  mask-image: linear-gradient(to top left, black, transparent 72%);
-  -webkit-mask-image: linear-gradient(to top left, black, transparent 72%);
-}
-
-.sfx-pop {
-  transform: scale(0) rotate(-30deg);
-  animation: sfx-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes sfx-pop {
-  to {
-    transform: scale(1) rotate(8deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .speed-lines {
-    animation: none;
-  }
-  .sfx-pop {
-    animation: none;
-    transform: scale(1) rotate(8deg);
-  }
 }
 
 /* ---- Intro overlay: skip rules + no-JS fallback ---- */
@@ -466,156 +122,5 @@ html[data-intro="skip"] .intro-overlay {
   to {
     visibility: hidden;
     opacity: 0;
-  }
-}
-
-/* ---- Hero name highlighter sweep ---- */
-.hero-marker {
-  background-image: linear-gradient(var(--marker), var(--marker));
-  background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 46%;
-  padding: 0 0.1em;
-  margin: 0 -0.1em;
-  animation: hero-marker 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.9s backwards;
-}
-
-@keyframes hero-marker {
-  from {
-    background-size: 0% 46%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-marker {
-    animation: none;
-  }
-}
-
-/* ---- Project cards: colored sticker shadow ---- */
-.sketch-box--pop {
-  box-shadow: 5px 5px 0 var(--pop, var(--ink));
-}
-
-/* ======== Alternative palettes (the default, no attribute, is "yellow": see :root / .dark above). ======== */
-/* palette: indigo */
-html[data-palette="indigo"] {
-  --brand: oklch(0.48 0.2 270);
-  --brand-foreground: oklch(0.98 0.01 95);
-  --brand-muted: oklch(0.48 0.2 270 / 0.1);
-  --link: oklch(0.45 0.2 270);
-  --marker: oklch(0.9 0.15 100 / 0.85);
-  --ring: oklch(0.48 0.2 270 / 0.5);
-  --pop-1: oklch(0.88 0.07 275);
-  --pop-2: oklch(0.93 0.11 100);
-  --pop-3: oklch(0.9 0.035 235);
-  --pop-4: oklch(0.91 0.02 95);
-}
-html[data-palette="indigo"].dark {
-  --brand: oklch(0.76 0.13 275);
-  --brand-foreground: oklch(0.16 0.01 270);
-  --brand-muted: oklch(0.76 0.13 275 / 0.16);
-  --link: oklch(0.78 0.12 275);
-  --marker: oklch(0.86 0.15 100 / 0.22);
-  --ring: oklch(0.76 0.13 275 / 0.5);
-  --pop-1: oklch(0.62 0.11 275);
-  --pop-2: oklch(0.8 0.13 100);
-  --pop-3: oklch(0.66 0.06 235);
-  --pop-4: oklch(0.55 0.02 270);
-}
-
-/* palette: tomato */
-html[data-palette="tomato"] {
-  --brand: oklch(0.57 0.21 30);
-  --brand-foreground: oklch(0.99 0.01 95);
-  --brand-muted: oklch(0.57 0.21 30 / 0.1);
-  --link: oklch(0.5 0.2 30);
-  --marker: oklch(0.9 0.1 70 / 0.85);
-  --ring: oklch(0.57 0.21 30 / 0.5);
-  --pop-1: oklch(0.87 0.08 30);
-  --pop-2: oklch(0.93 0.08 85);
-  --pop-3: oklch(0.9 0.03 60);
-  --pop-4: oklch(0.9 0.03 200);
-}
-html[data-palette="tomato"].dark {
-  --brand: oklch(0.72 0.17 35);
-  --brand-foreground: oklch(0.16 0.01 270);
-  --brand-muted: oklch(0.72 0.17 35 / 0.16);
-  --link: oklch(0.78 0.15 40);
-  --marker: oklch(0.85 0.1 70 / 0.22);
-  --ring: oklch(0.72 0.17 35 / 0.5);
-  --pop-1: oklch(0.6 0.14 30);
-  --pop-2: oklch(0.78 0.12 85);
-  --pop-3: oklch(0.62 0.04 60);
-  --pop-4: oklch(0.6 0.05 200);
-}
-
-/* palette: forest */
-html[data-palette="forest"] {
-  --brand: oklch(0.42 0.1 160);
-  --brand-foreground: oklch(0.98 0.01 95);
-  --brand-muted: oklch(0.42 0.1 160 / 0.1);
-  --link: oklch(0.4 0.1 160);
-  --marker: oklch(0.9 0.13 120 / 0.8);
-  --ring: oklch(0.42 0.1 160 / 0.5);
-  --pop-1: oklch(0.88 0.07 160);
-  --pop-2: oklch(0.93 0.09 105);
-  --pop-3: oklch(0.9 0.035 130);
-  --pop-4: oklch(0.91 0.025 80);
-}
-html[data-palette="forest"].dark {
-  --brand: oklch(0.78 0.13 160);
-  --brand-foreground: oklch(0.16 0.01 270);
-  --brand-muted: oklch(0.78 0.13 160 / 0.16);
-  --link: oklch(0.8 0.12 160);
-  --marker: oklch(0.86 0.13 120 / 0.22);
-  --ring: oklch(0.78 0.13 160 / 0.5);
-  --pop-1: oklch(0.58 0.1 160);
-  --pop-2: oklch(0.8 0.12 105);
-  --pop-3: oklch(0.62 0.05 130);
-  --pop-4: oklch(0.56 0.03 80);
-}
-
-/* ---- Scrollbars: slim, quiet, ink-coloured. The thumb is a translucent ink pill that deepens on hover
-        and while dragging (ink works on light, dark and every palette; an accent colour would be too
-        faint on the cream page). Chrome, Edge and Safari use the ::-webkit-scrollbar rules; Firefox
-        falls back to scrollbar-color. ---- */
-::-webkit-scrollbar {
-  width: 14px;
-  height: 14px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  /* a transparent border + padding-box clip insets the visible pill, leaving an even gutter around it */
-  background: color-mix(in oklch, var(--ink) 30%, transparent);
-  background-clip: padding-box;
-  border: 4px solid transparent;
-  border-radius: 999px;
-  min-height: 56px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklch, var(--ink) 55%, transparent);
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-thumb:active {
-  background: color-mix(in oklch, var(--ink) 80%, transparent);
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  html,
-  .resume-modal-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklch, var(--ink) 40%, transparent) transparent;
   }
 }

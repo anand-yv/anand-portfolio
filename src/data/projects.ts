@@ -18,7 +18,6 @@ export const projects: Project[] = [
     imageUrl: "/projects/tinycommand.png",
     liveUrl: "https://tinycommand.com/",
     liveLabel: "Visit site",
-    accent: 1,
   },
   {
     id: "frank-ross-pharmacy",
@@ -37,7 +36,6 @@ export const projects: Project[] = [
     imageUrl: "/projects/frank-ross.png",
     liveUrl: "https://frankrosspharmacy.com/",
     liveLabel: "Visit site",
-    accent: 4,
   },
   {
     id: "retain",
@@ -57,7 +55,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/anand-yv/retain",
     imageUrl: "/projects/retain.png",
     liveUrl: "https://retain-info.vercel.app",
-    accent: 3,
   },
   {
     id: "health-assist-ai",
@@ -76,7 +73,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/anand-yv/Health-Assist-AI",
     imageUrl: "/projects/health-assist-ai.png",
     liveUrl: "https://anand-yv.github.io/Health-Assist-AI/",
-    accent: 4,
   },
   {
     id: "screen-pulse",
@@ -97,7 +93,6 @@ export const projects: Project[] = [
     imageUrl: "/projects/screen-pulse.png",
     liveUrl: "https://github.com/anand-yv/screen-pulse/releases/latest",
     liveLabel: "Download APK",
-    accent: 2,
   },
   {
     id: "flight-booking",
@@ -115,9 +110,7 @@ export const projects: Project[] = [
       "Payment gateway integration",
     ],
     githubUrl: "https://github.com/anand-yv/Flight-Booking-System",
-    // TODO: set imageUrl to a real screenshot (it replaces `art`) and add a liveUrl once there is a real demo.
-    art: "flight",
-    accent: 1,
+    // TODO: add an imageUrl screenshot and a liveUrl once there is a real demo.
   },
   {
     id: "video-streaming",
@@ -135,9 +128,7 @@ export const projects: Project[] = [
       "Scalable architecture for high traffic",
     ],
     githubUrl: "https://github.com/anand-yv/EngageVid",
-    // TODO: set imageUrl to a real screenshot (it replaces `art`) and add a liveUrl once there is a real demo.
-    art: "video",
-    accent: 2,
+    // TODO: add an imageUrl screenshot and a liveUrl once there is a real demo.
   },
   {
     id: "trendsift",
@@ -155,8 +146,6 @@ export const projects: Project[] = [
       "RESTful API for data access",
     ],
     githubUrl: "https://github.com/anand-yv/twitter-trend-scrapper",
-    // TODO: set imageUrl to a real screenshot (it replaces `art`) and add a liveUrl once there is a real demo.
-    art: "trend",
-    accent: 3,
+    // TODO: add an imageUrl screenshot and a liveUrl once there is a real demo.
   },
 ];

@@ -30,7 +30,6 @@ export const skillLayers: SkillLayerConfig[] = [
     id: "backend",
     title: "Backend",
     category: "backend",
-    emphasized: true,
   },
   {
     id: "data",

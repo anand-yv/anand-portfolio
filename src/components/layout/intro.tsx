@@ -68,18 +68,18 @@ export function Intro() {
       {!done ? (
         <motion.div
           key="intro"
-          className="intro-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[oklch(0.15_0.006_270)] text-[oklch(0.96_0.005_95)]"
+          className="intro-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background text-foreground"
           exit={{ y: "-100%" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           role="status"
           aria-label="Loading"
         >
-          <div className="flex items-center gap-3 sm:gap-4">
-            <span className="size-2.5 rounded-full bg-[oklch(0.96_0.005_95)] sm:size-3" aria-hidden />
+          <div className="flex items-center gap-3">
+            <span className="size-2 rounded-full bg-foreground" aria-hidden />
             <AnimatePresence mode="wait">
               <motion.span
                 key={closing ? "closing" : GREETINGS[index]}
-                className="font-display text-5xl font-extrabold tracking-tight sm:text-7xl"
+                className="text-3xl font-medium tracking-tight sm:text-4xl"
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -14 }}
@@ -90,15 +90,15 @@ export function Intro() {
             </AnimatePresence>
           </div>
 
-          <p className="absolute bottom-6 left-6 font-mono text-xs uppercase tracking-[0.2em] text-[oklch(0.96_0.005_95)]/60">
+          <p className="absolute bottom-6 left-6 font-mono text-xs text-muted-foreground">
             {String(Math.min(index + 1, GREETINGS.length)).padStart(2, "0")} / {String(GREETINGS.length).padStart(2, "0")}
           </p>
           <button
             type="button"
             onClick={finish}
-            className="absolute bottom-5 right-6 font-hand text-xl text-[oklch(0.96_0.005_95)]/70 underline decoration-dashed underline-offset-4 transition-colors hover:text-[oklch(0.96_0.005_95)]"
+            className="absolute bottom-5 right-6 link font-mono text-xs text-muted-foreground hover:text-foreground"
           >
-            skip ›
+            skip
           </button>
         </motion.div>
       ) : null}

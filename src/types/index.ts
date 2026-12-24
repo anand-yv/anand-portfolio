@@ -23,10 +23,6 @@ export interface Project {
   /** Text for the live link when it is not a website, e.g. "Download APK". Defaults to "Live". */
   liveLabel?: string;
   imageUrl?: string;
-  /** Built-in placeholder artwork (follows the palette) used when there is no imageUrl. */
-  art?: "flight" | "video" | "trend";
-  /** Colored-pencil accent 1-4 (yellow, coral, mint, sky) for the card shadow and tape. */
-  accent?: 1 | 2 | 3 | 4;
   highlights: string[];
 }
 
@@ -50,7 +46,6 @@ export interface SkillLayerConfig {
   id: string;
   title: string;
   category: Skill["category"];
-  emphasized?: boolean;
 }
 
 export interface Education {

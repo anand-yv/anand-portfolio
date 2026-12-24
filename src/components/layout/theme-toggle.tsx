@@ -1,43 +1,21 @@
 "use client";
 
-import * as React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
-import { Button } from "@/components/ui/button";
-
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
 
-  // Avoid hydration mismatch
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <Button variant="ghost" size="icon" className="sketch-chip size-11 bg-card hover:bg-brand-muted">
-        <Sun className="size-5" />
-        <span className="sr-only">Toggle theme</span>
-      </Button>
-    );
-  }
-
+  // The icon is picked by CSS, so server and client render the same markup.
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      className="sketch-chip size-11 bg-card hover:bg-brand-muted"
+    <button
+      type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      aria-label="Toggle theme"
+      className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
     >
-      {resolvedTheme === "dark" ? (
-        <Sun className="size-5" />
-      ) : (
-        <Moon className="size-5" />
-      )}
-      <span className="sr-only">Toggle theme</span>
-    </Button>
+      <Moon className="size-4 dark:hidden" aria-hidden />
+      <Sun className="hidden size-4 dark:block" aria-hidden />
+    </button>
   );
 }
-
