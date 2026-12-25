@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/lib/theme-provider";
 import { ChatProvider } from "@/lib/chat-context";
 import { Navbar } from "@/components/layout/navbar";
 import { PortfolioChatDynamic } from "@/components/ai/portfolio-chat-dynamic";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { Intro } from "@/components/layout/intro";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 
@@ -64,6 +65,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Android: the keyboard shrinks the page, so whatever is pinned to the foot sits right on it.
+export const viewport: Viewport = { interactiveWidget: "resizes-content" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -92,13 +96,15 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
         >
-          <ChatProvider>
-            <SmoothScroll />
-            <Intro />
-            <Navbar />
-            <main className="pt-14 lg:pt-0">{children}</main>
-            <PortfolioChatDynamic />
-          </ChatProvider>
+          <TooltipProvider>
+            <ChatProvider>
+              <SmoothScroll />
+              <Intro />
+              <Navbar />
+              <main className="pt-14 max-sm:pb-20 lg:pt-0">{children}</main>
+              <PortfolioChatDynamic />
+            </ChatProvider>
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

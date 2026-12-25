@@ -4,6 +4,7 @@ import * as React from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import { Explorer } from "./explorer";
+import { MobileDock } from "./mobile-dock";
 import { useChat } from "@/lib/chat-context";
 import { personalInfo } from "@/data/personal";
 import { cn } from "@/lib/utils";
@@ -136,7 +137,7 @@ export function Navbar() {
                 openChat();
               }}
               aria-label="Open portfolio chat"
-              className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+              className="flex size-9 max-sm:hidden items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
             >
               <MessageCircle className="size-4" aria-hidden />
             </button>
@@ -148,7 +149,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+              className="flex size-9 max-sm:hidden items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
             >
               {menuOpen ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
             </button>
@@ -158,6 +159,9 @@ export function Navbar() {
           <NavList active={active} onNavigate={closeMenu} itemClassName="py-2.5" />
         </nav>
       </header>
+
+      {/* phones: the menu and the assistant move to the foot */}
+      <MobileDock active={active} />
     </>
   );
 }

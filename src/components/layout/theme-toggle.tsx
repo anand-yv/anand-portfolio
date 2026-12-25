@@ -11,6 +11,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      data-press="on"
       aria-label="Toggle theme"
       className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
     >

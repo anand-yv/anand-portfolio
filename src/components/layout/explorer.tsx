@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ChevronsDownUp, ChevronsUpDown } from "lucide-react";
+import { Tooltip } from "@/components/ui/tooltip";
 import { personalInfo } from "@/data/personal";
 import { projects } from "@/data/projects";
 import { openFile, RESUME_FILE, SIDEBAR_QUERY } from "@/lib/editor-files";
@@ -60,29 +61,34 @@ export function Explorer({ links, active }: { links: readonly { id: string; labe
           EXPLORER
         </p>
         <div className="flex">
-          <button
-            type="button"
-            aria-label="Expand all folders"
-            title="Expand all"
-            onClick={() => setAll(true)}
-            className={tool}
-          >
-            <ChevronsUpDown className="size-3.5" aria-hidden />
-          </button>
+          <Tooltip label="Expand all">
+            <button
+              type="button"
+              data-press="on"
+              aria-label="Expand all folders"
+              onClick={() => setAll(true)}
+              className={tool}
+            >
+              <ChevronsUpDown className="size-3.5" aria-hidden />
+            </button>
+          </Tooltip>
           {/* As in VS Code, the top folder stays open and everything inside it folds. */}
-          <button
-            type="button"
-            aria-label="Collapse all folders"
-            title="Collapse all"
-            onClick={() => setAll(false)}
-            className={tool}
-          >
-            <ChevronsDownUp className="size-3.5" aria-hidden />
-          </button>
+          <Tooltip label="Collapse all">
+            <button
+              type="button"
+              data-press="on"
+              aria-label="Collapse all folders"
+              onClick={() => setAll(false)}
+              className={tool}
+            >
+              <ChevronsDownUp className="size-3.5" aria-hidden />
+            </button>
+          </Tooltip>
         </div>
       </div>
       <button
         type="button"
+        data-press="none"
         aria-expanded={rootOpen}
         onClick={() => setRootOpen((open) => !open)}
         className="mt-3 flex w-full cursor-pointer items-center gap-1.5 py-1 pl-3 text-left text-muted-foreground transition-colors hover:text-foreground"
@@ -125,14 +131,16 @@ export function Explorer({ links, active }: { links: readonly { id: string; labe
                     <ul className="ml-[1.45rem] border-l">
                       {projects.map((project) => (
                         <li key={project.id}>
-                          <button
-                            type="button"
-                            title={project.title}
-                            onClick={() => openFile(project.id)}
-                            className={cn(row, idle, "cursor-pointer pl-2 text-[0.6875rem]")}
-                          >
-                            <span className="truncate">{project.title}</span>
-                          </button>
+                          <Tooltip label={project.title} side="right">
+                            <button
+                              type="button"
+                              data-press="none"
+                              onClick={() => openFile(project.id)}
+                              className={cn(row, idle, "cursor-pointer pl-2 text-[0.6875rem]")}
+                            >
+                              <span className="truncate">{project.title}</span>
+                            </button>
+                          </Tooltip>
                         </li>
                       ))}
                     </ul>
