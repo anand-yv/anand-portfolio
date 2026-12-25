@@ -1,283 +1,57 @@
-# Anand Yadav — Developer Portfolio
+# Anand Yadav · Portfolio
 
-A modern, production-quality developer portfolio built with **Next.js** (App Router), **TypeScript**, **Tailwind CSS**, and **shadcn/ui**. Live at **https://helloanand.vercel.app**. Pre-rendered page plus a small serverless API route for the AI chat. This README covers the features, architecture, folder structure, and how to run or deploy.
+A developer portfolio that reads like a code editor on a desktop and feels like an app on a phone.
 
----
+**[helloanand.vercel.app](https://helloanand.vercel.app)**
 
-## ✨ Features
+<p>
+  <img src="docs/desktop.png" alt="Desktop view: file explorer, project list and a JSON sidebar" width="74%" valign="top">
+  <img src="docs/mobile.png" alt="Phone view: project cards above a bottom dock" width="23%" valign="top">
+</p>
 
-- 🎨 **Editor-style design** — Black and white plus one green, light/dark/system theme
-- 📱 **App-like on phones** — Bottom dock you can tap or slide along, swipeable project cards, bottom sheets
-- 🖥️ **Wide-screen workspace** — File-explorer menu on the left, tabbed sidebar on the right
-- 🗂️ **Projects as requests** — Each one is a `GET /id` that opens with a client → api → service → db trace
-- 🤖 **AI chat** — Gemini-powered assistant that answers questions about the portfolio
-- ⚡ **Pre-rendered page** — Only the chat endpoint runs server-side
-- ♿ **Reduced motion** — Animations and the intro respect the system setting
-- 📘 **Type-safe** — Full TypeScript and shared types for content
+## Highlights
 
----
+- **Projects as requests.** Each one is a `GET /id` that opens with a client → api → service → db trace.
+- **Editor layout on wide screens.** A file explorer on the left, tabs for projects and the resume on the right.
+- **Built for thumbs.** A dock you can tap or slide along, swipeable project cards and bottom sheets.
+- **AI assistant.** Answers questions about my work, powered by Gemini. Open it with `Ctrl/Cmd + K`.
 
-## 🛠️ Tech Stack
+## Stack
 
-| Area | Choice |
-|------|--------|
-| Framework | Next.js 16 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| UI | shadcn/ui (Radix primitives, CVA, Lucide icons) |
-| Theme | next-themes |
-| AI | Gemini API via a server-side route (`/api/portfolio-chat`) |
-| Motion | `motion` (Framer Motion), Lenis for wheel scrolling |
-| Hosting | Vercel — https://helloanand.vercel.app |
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · Gemini API · Vercel
 
----
+## Run it locally
 
-## 📁 Folder Structure
-
-```
-anand-portfolio/
-├── public/                      # resume.pdf and project screenshots (projects/)
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx           # Fonts, metadata, providers, Navbar, chat
-│   │   ├── page.tsx             # Home page: composes all sections
-│   │   ├── globals.css          # Tailwind, design tokens, theme variables
-│   │   ├── icon.svg             # Favicon
-│   │   └── api/portfolio-chat/route.ts  # Gemini chat endpoint (server)
-│   │
-│   ├── components/
-│   │   ├── ai/                  # Portfolio chat (client)
-│   │   ├── layout/              # navbar, mobile-dock, explorer, section, intro, footer, theme-toggle, smooth-scroll
-│   │   ├── sections/            # One per page block, plus the project deck, sheet and sidebar parts
-│   │   ├── ui/                  # button, dialog, tooltip
-│   │   ├── project-image.tsx    # Screenshot with a fallback if it fails to load
-│   │   └── resume-dialog.tsx    # Resume PDF modal
-│   │
-│   ├── data/                    # Content: personal, about, projects, experience, skills, education
-│   ├── hooks/                   # use-reduced-motion, use-visible-area
-│   ├── lib/                     # utils, theme-provider, chat context/guard/directives, editor-files
-│   └── types/index.ts           # Shared interfaces
-│
-├── .env.sample                  # GEMINI_API_KEY placeholder
-├── components.json              # shadcn/ui config
-├── next.config.ts               # React Compiler, optimizePackageImports, images
-├── tsconfig.json                # Path alias @/* → ./src/*
-└── README.md
-```
-
----
-
-## 🏗️ Architecture & approach
-
-### Pre-rendered page with one API route
-
-- The main portfolio page is still **fully pre-rendered** for fast loads.
-- For the portfolio chat, we use a **small Next.js API route** on Vercel to securely call Gemini (your API key stays on the server).
-- Content lives in TypeScript files under `src/data/` — type-safe and version-controlled.
-
-### Server vs client components
-
-- **Server Components** (default in App Router): the About intro, Experience, Skills, Section, Footer. They render on the server and send no JS of their own.
-- **Client Components** (`"use client"`): only where needed — ThemeProvider, Navbar, ThemeToggle, MobileDock, the intro animation, Projects, Contact, PortfolioChat, dialogs, etc.
-
-### Data flow
-
-- **Content** → `src/data/*.ts` (typed with `src/types/index.ts`).
-- **Sections** → Import from `@/data/...` and render. No fetch at runtime.
-- **Theme** → `next-themes` + CSS variables in `globals.css`; ThemeProvider wraps the app.
-
-### Why this structure
-
-- **Sections vs UI** — Sections are page-specific; UI components are reusable. Clear separation.
-- **Data in TS files** — No database or CMS; simple to edit and refactor with type safety.
-- **Single types file** — One place for shared interfaces; sufficient for this project size.
-
----
-
-## ⚡ Optimizations (what we did and why)
-
-These are the main performance and UX decisions. Useful for learning how a production Next.js + React app is tuned.
-
-### 1. 🎯 LCP (Largest Contentful Paint)
-
-- The About text is a **Server Component**, so it is in the first HTML and does not wait for React.
-
-### 2. 🔤 Fonts not blocking paint
-
-- In `layout.tsx`, Geist and Geist Mono use **`display: "swap"`**. Text shows immediately with a fallback font and swaps to Geist when loaded, instead of blocking first paint.
-
-### 3. 📦 Resume dialog loaded on demand
-
-- **ResumeDialog** is loaded with **`next/dynamic(..., { ssr: false })`** from `resume-link.tsx`. The Radix Dialog and its tree are not in the initial page chunk; they load when needed. This reduces the main bundle and helps TBT (Total Blocking Time).
-
-### 4. 🌓 Theme and hydration
-
-- **`suppressHydrationWarning`** on `<html>` and `<body>` avoids React hydration warnings when the theme is applied on the client (e.g. next-themes reading from localStorage). Theme is applied in a way that doesn’t block the initial paint of the LCP element.
-
-### 5. 📚 Bundle: package imports
-
-- **`next.config.ts`** uses **`experimental.optimizePackageImports`** for `lucide-react` and Radix packages. Only the icons and components you use are bundled, not the whole library. Keeps the client bundle smaller.
-
----
-
-## 🚀 Quick start
-
-**Prerequisites:** Node.js 20.9+ and npm.
+Needs Node.js 20.9 or newer.
 
 ```bash
 git clone https://github.com/anand-yv/anand-portfolio.git
 cd anand-portfolio
 npm install
-cp .env.sample .env   # add your GEMINI_API_KEY for the chat
+cp .env.sample .env   # add GEMINI_API_KEY to enable the assistant
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Then open [localhost:3000](http://localhost:3000).
 
-**Production build:**
+## Project layout
 
-```bash
-npm run build
+```
+src/
+├── app/          page, layout and the chat API route
+├── components/   ai, layout, sections, ui
+├── data/         all the site's content
+├── hooks/
+├── lib/          chat guard and directives, providers, utils
+└── types/
 ```
 
-This is a regular Next.js build (not a static export), because the chat API route needs a server. To preview:
+To change what the site says, edit the files in `src/data/`. The assistant answers from the same files.
 
-```bash
-npm start
-```
+## The assistant
 
-Run `npm run lint` to check the code.
+The key stays on the server: the browser only talks to `/api/portfolio-chat`. The route limits how fast one visitor can ask, blocks prompt-injection attempts and cuts answers that start describing its own instructions.
 
----
+## Contact
 
-## ✏️ Editing content
-
-All copy and structured data live under **`src/data/`**. Update these files and rebuild.
-
-| File | What to edit |
-|------|----------------|
-| **`personal.ts`** | Name, title, location, email, bio, GitHub, LinkedIn, resume path |
-| **`about.ts`** | The paragraphs under the greeting |
-| **`projects.ts`** | Add/remove/edit projects (title, description, tech, links, highlights) |
-| **`experience.ts`** | Work history (company, role, dates, bullets, tech) |
-| **`skills.ts`** | Skills and categories (backend, frontend, database, tools, other) |
-| **`education.ts`** | Education (institution, degree, field, dates) |
-
-**Metadata (SEO/social):**  
-Edit **`src/app/layout.tsx`** — `metadata` object and `SITE_URL` (currently `https://helloanand.vercel.app`).
-
-**Styling:**  
-- **`src/app/globals.css`** — Theme colors (CSS variables), global styles.  
-- Components use Tailwind classes; shadcn components can be edited in **`src/components/ui/`**.
-
----
-
-## 🌐 Deployment
-
-### Vercel (recommended)
-
-1. Push the repo to GitHub.
-2. Go to [vercel.com](https://vercel.com) → New Project → Import the repo.
-3. Framework is auto-detected (Next.js). Build command: **`npm run build`**. Output directory: leave default.
-4. Deploy. Your site will be at `https://<project>.vercel.app`.
-5. Optional: add a custom domain in Project Settings → Domains and update `SITE_URL` in `layout.tsx`.
-
-### Other hosts
-
-- **Netlify / Render / etc.:** Use their Next.js support so that the `/api/portfolio-chat` route runs as a serverless function.
-
-If you add environment variables (for example, `GEMINI_API_KEY` for the chat), set them in the host’s dashboard and **do not** prefix them with `NEXT_PUBLIC_` so they stay server-side only.
-
----
-
-## 🎨 Design notes
-
-- **Look:** one narrow column, lots of space, numbered sections, Geist and Geist Mono only. Colours are tokens in `src/app/globals.css` (black and white plus one green, `--ok`), with the shared `.link`, `.btn` and `.field` classes.
-- **Sections:** each uses `src/components/layout/section.tsx`. Order: About, Projects, Experience (with Education), Skills, Contact.
-- **Intro:** `src/components/layout/intro.tsx`: bug, fix, deploy, live. First visit only, any click or key skips it, off for reduced motion.
-- **Menu:** a file explorer on wide screens (1024px and up, `explorer.tsx`), a top bar with a drop-down on tablets, and a floating bottom dock on phones (below 640px, `mobile-dock.tsx`).
-- **Phone dock:** tap an item, or slide a finger along the bar to move through the sections. The Ask AI button sits beside it.
-- **Projects:** each project is a `GET /id` row. On phones the default is a swipeable card deck with a dial, with a switch to the list (the choice is remembered). Set `imageUrl`, `liveUrl` and `liveLabel` in `src/data/projects.ts`.
-- **Right sidebar** (1280px and up): editor tabs for opened projects and the resume, beside a JSON view of the section being read. Smaller screens open a project in a bottom sheet (phones) or side drawer.
-- **Contact:** `contact-form.tsx` has no backend; it opens a pre-filled draft in the visitor's email app (`mailto:`).
-
-## 🤖 Portfolio chat (Gemini)
-
-An assistant that answers questions about this portfolio. Open it with `Ctrl/Cmd + K`, or from the sidebar prompt (wide screens), the floating or top-bar button (tablets and laptops), or the dock button (phones, where it fills the screen).
-
-- **Frontend:** `src/components/ai/*`. Streams the reply as it arrives, renders Markdown, and keeps the conversation in `sessionStorage` for the tab session. It has retry-on-error, a copy button, starter questions, and follow-up suggestions.
-- **Rich answers:** the model can end a reply with directive lines (`[[project:<id>]]`, `[[goto:<section>]]`, `[[email]]`, `[[resume]]`, `[[ask: a | b]]`). `src/lib/chat-directives.ts` parses and **validates** them against `src/data/*`, so the UI can show a project card, scroll buttons, an email button or follow-up chips. Unknown directives are ignored.
-- **Backend:** `src/app/api/portfolio-chat/route.ts` is a serverless route that:
-  - Turns `src/data/*` into plain-language notes for the model (not raw JSON, so it has no internal field names to repeat), leaves out self-rated skill levels and placeholder `example.com` links, and uses a prompt with honesty rules, edge-case rules and worked examples.
-  - **Guards** (`src/lib/chat-guard.ts`, self-contained so it can be tested alone): invisible and control characters are stripped from input; questions about how the assistant works, requests for keys or secrets, and prompt-injection attempts get a fixed reply and never reach the model; and the streamed answer is watched, so if it starts describing internals it is cut at the last clean sentence and redirected.
-  - Streams from Gemini (`gemini-3.5-flash`, falling back to `gemini-2.5-flash-lite`) with thinking disabled for fast first tokens, and passes the key in a header.
-  - Validates input (800 chars per message, last 6 turns) and rate-limits to 8 requests/minute per IP (best-effort, per serverless instance).
-  - Logs server-side errors (missing key, upstream failures, guard cuts, abnormal finish reasons) to the function logs. If Google's quota is exhausted the visitor sees "the assistant is busy, try again in a minute" (HTTP 503), not a generic failure.
-
-**Availability:** the About section reads `personalInfo.availability` in `src/data/personal.ts` (`open` + `text`). Set `open: false` to hide it.
-
-> **Free-tier limit:** the Gemini free tier allows only about **20 requests per day per model**, and this route tries two models, so roughly 40 chat messages a day across all visitors before everyone gets the "busy" message. For a public portfolio, enable billing on the key in Google AI Studio (this chat costs very little) or the assistant will go quiet on busy days.
-
-### Configuring Gemini (free tier)
-
-1. Go to Google AI Studio and create an API key for the Gemini API (free tier is enough for this use case).
-2. In your Vercel project, add an environment variable:
-
-   - **Name:** `GEMINI_API_KEY`  
-   - **Value:** (paste the key from Google AI Studio)
-
-3. Redeploy or re-run your project so the function can read `process.env.GEMINI_API_KEY`.
-
-The key is **never exposed to the browser**; all Gemini calls go through the serverless route.
-
----
-
-## 📖 What beginners can learn from this project
-
-- **Next.js App Router** — Single layout, one page composed of sections; difference between Server and Client components.
-- **API routes** — Keeping a secret key server-side while the page stays pre-rendered.
-- **TypeScript** — Shared types in `types/index.ts` and typed data in `data/`.
-- **Component organization** — Sections vs layout vs UI; when to use `"use client"`.
-- **Performance** — LCP (server-rendered critical content), font `display: swap`, dynamic import for heavy UI, `optimizePackageImports`.
-- **Theming** — next-themes + CSS variables and hydration-safe setup.
-- **Tailwind + shadcn** — Utility-first CSS and a small set of accessible components (Radix, CVA).
-- **Single README** — One place for structure, architecture, optimizations, and deployment so you don’t have to jump between multiple docs.
-
----
-
-## ⚙️ Configuration
-
-- **Images and URLs:** In **`next.config.ts`**, `images.unoptimized: true` and `trailingSlash: true`. **`reactCompiler: true`** enables the React Compiler.
-- **Package optimization:** **`experimental.optimizePackageImports`** includes `lucide-react` and Radix packages used by the app.
-- **Path alias:** **`@/*`** → **`./src/*`** in `tsconfig.json` (e.g. `@/components/...`, `@/data/...`).
-
----
-
-## 🔧 Troubleshooting
-
-| Issue | What to check |
-|-------|----------------|
-| Build fails | Run `npm run build` and read the error. Ensure types in `src/types/index.ts` match the data in `src/data/`. |
-| Theme not switching | Ensure `ThemeProvider` wraps the app in `layout.tsx` and `suppressHydrationWarning` is on `<html>`. |
-| LCP or performance | Use a production build (`npm run build` then `npm start`). The About text should be server-rendered. |
-| Styles missing | Confirm `globals.css` is imported in `layout.tsx` and Tailwind/PostCSS are set up (`postcss.config.mjs`). |
-
----
-
-## 📚 Resources
-
-- [Next.js Docs](https://nextjs.org/docs)
-- [Tailwind CSS](https://tailwindcss.com)
-- [shadcn/ui](https://ui.shadcn.com)
-- [TypeScript](https://www.typescriptlang.org)
-- [Vercel Deployment](https://vercel.com/docs)
-
----
-
-## 📄 License
-
-MIT.
-
-## 👤 Author
-
-**Anand Yadav** — [GitHub](https://github.com/anand-yv) · [LinkedIn](https://www.linkedin.com/in/anandyv/)
+[GitHub](https://github.com/anand-yv) · [LinkedIn](https://www.linkedin.com/in/anandyv/)
