@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useDragControls } from "motion/react";
 import { ChevronDown, X } from "lucide-react";

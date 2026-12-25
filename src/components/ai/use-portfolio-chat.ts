@@ -176,7 +176,7 @@ export function usePortfolioChat() {
       if (!failed?.retryText) return;
 
       // Drop the failed answer and its question, then ask again.
-      const remaining = messages.filter((m, i) => i !== index && i !== index - 1);
+      const remaining = messages.filter((_, i) => i !== index && i !== index - 1);
       const userId = nextId.current++;
       const loadingId = nextId.current++;
       setMessages([
