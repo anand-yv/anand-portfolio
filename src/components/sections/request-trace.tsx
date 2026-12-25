@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 const HOPS = ["client", "api", "service", "db"];
 /** Seconds for the request to reach the db, and for the response to come back. */
-const OUT = 0.45;
-const BACK = 0.3;
+const OUT = 0.22;
+const BACK = 0.15;
 
 /** Whether the response to `request` has arrived. A new `request` string starts over. */
 export function useArrival(request: string) {
@@ -27,9 +27,9 @@ export function useArrival(request: string) {
  * One line showing a request's trip: the path fills towards the db, then turns green from the db
  * back to the client. Give it a `key` per request so it replays.
  */
-export function RequestTrace({ done, instant = false, className }: { done: boolean; instant?: boolean; className?: string }) {
-  // `instant` draws the finished trip, for a response that is already there.
-  const reduced = useReducedMotion() || instant;
+export function RequestTrace({ done, cached = false, className }: { done: boolean; cached?: boolean; className?: string }) {
+  // `cached` draws the finished trip, for a response that is already there.
+  const reduced = useReducedMotion() || cached;
   const links = HOPS.length - 1;
 
   return (
@@ -63,10 +63,10 @@ export function RequestTrace({ done, instant = false, className }: { done: boole
         </React.Fragment>
       ))}
       <span aria-hidden className={cn("ml-2 w-11 text-right", done && "text-ok")}>
-        {done ? "200 OK" : "···"}
+        {done ? (cached ? "cached" : "200 OK") : "···"}
       </span>
       <span role="status" className="sr-only">
-        {done ? "200 OK" : ""}
+        {done ? (cached ? "Loaded from cache" : "200 OK") : ""}
       </span>
     </div>
   );

@@ -130,6 +130,7 @@ export function SidebarConsole({ peek, onOpen }: { peek: Project | null; onOpen:
               <Image src={peek.imageUrl} alt="" width={1363} height={852} className="h-auto w-full rounded-md border opacity-60" />
             ) : null}
             <p className="mt-3 text-foreground">{peek.title}</p>
+            <p className="mt-1 mb-3 font-sans text-sm leading-6">{peek.description}</p>
             <p>{peek.technologies.slice(0, 4).join(" · ")}</p>
             <p className="mt-4">{comment("click to open")}</p>
           </div>

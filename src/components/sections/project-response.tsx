@@ -21,7 +21,7 @@ function Points({ items }: { items: string[] }) {
 export function ProjectLinks({ project, wide = false }: { project: Project; wide?: boolean }) {
   const { liveUrl, githubUrl } = project;
   if (!liveUrl && !githubUrl) return null;
-  const size = wide ? "flex-1 py-2.5" : "";
+  const size = wide ? "flex-auto whitespace-nowrap px-2 py-2.5" : "";
 
   return (
     <div className="flex gap-2">

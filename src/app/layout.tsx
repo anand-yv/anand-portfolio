@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/lib/theme-provider";
 import { ChatProvider } from "@/lib/chat-context";
 import { Navbar } from "@/components/layout/navbar";
 import { PortfolioChatDynamic } from "@/components/ai/portfolio-chat-dynamic";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { Intro } from "@/components/layout/intro";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 
@@ -92,13 +93,15 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
         >
-          <ChatProvider>
-            <SmoothScroll />
-            <Intro />
-            <Navbar />
-            <main className="pt-14 lg:pt-0">{children}</main>
-            <PortfolioChatDynamic />
-          </ChatProvider>
+          <TooltipProvider>
+            <ChatProvider>
+              <SmoothScroll />
+              <Intro />
+              <Navbar />
+              <main className="pt-14 lg:pt-0">{children}</main>
+              <PortfolioChatDynamic />
+            </ChatProvider>
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

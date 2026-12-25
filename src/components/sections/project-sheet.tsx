@@ -3,7 +3,7 @@
 import * as React from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion, useDragControls } from "motion/react";
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { ProjectLinks, ProjectResponse } from "@/components/sections/project-response";
 import { RequestTrace } from "@/components/sections/request-trace";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -13,13 +13,14 @@ import type { Project } from "@/types";
 const EASE = [0.32, 0.72, 0, 1] as const;
 
 /**
- * A project over the page, for screens without the sidebar: a bottom sheet on phones (swipe the
- * top of it down to close), a right-hand drawer from `sm` up. The links stay at the foot, in reach.
+ * A project over the page, for screens without the sidebar: a bottom sheet on phones (close it from
+ * the foot, or swipe the top of it down), a right-hand drawer from `sm` up. The links stay at the foot, in reach.
  */
 export function ProjectSheet({
   project,
   request,
   done,
+  cached,
   open,
   onClose,
 }: {
@@ -27,6 +28,7 @@ export function ProjectSheet({
   /** Changes with every click; `done` says whether its response has arrived. */
   request: string;
   done: boolean;
+  cached: boolean;
   open: boolean;
   onClose: () => void;
 }) {
@@ -78,7 +80,7 @@ export function ProjectSheet({
                       <X className="size-4" aria-hidden />
                     </Dialog.Close>
                   </div>
-                  <RequestTrace key={request} done={done} className="mt-2" />
+                  <RequestTrace key={request} done={done} cached={cached} className="mt-2" />
                 </div>
 
                 <div className="scroll-contain min-h-0 flex-1 overflow-y-auto px-5 py-5">
@@ -87,11 +89,21 @@ export function ProjectSheet({
                   </div>
                 </div>
 
-                {project.liveUrl || project.githubUrl ? (
-                  <div className="shrink-0 border-t px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
+                {/* On phones the foot also closes the sheet: the ✕ at the top is out of a thumb's reach. */}
+                <div
+                  className={cn(
+                    "flex shrink-0 gap-2 border-t px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3",
+                    !project.liveUrl && !project.githubUrl && "sm:hidden"
+                  )}
+                >
+                  <div className="min-w-0 flex-1">
                     <ProjectLinks project={project} wide />
                   </div>
-                ) : null}
+                  {/* An arrow pointing the way the sheet leaves. */}
+                  <Dialog.Close aria-label="Close" className="btn ml-auto w-14 shrink-0 py-2.5 sm:hidden">
+                    <ChevronDown className="size-5" aria-hidden />
+                  </Dialog.Close>
+                </div>
               </motion.div>
             </Dialog.Content>
           </Dialog.Portal>

@@ -3,14 +3,15 @@
 import * as React from "react";
 import {
   ChevronDown,
-  MessageCircle,
   RotateCcw,
   Send,
+  Sparkles,
   X,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useChat } from "@/lib/chat-context";
 import { Button } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 import { ChatMessageList } from "@/components/ai/chat-message-list";
 import { usePortfolioChat } from "@/components/ai/use-portfolio-chat";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -92,9 +93,12 @@ export function PortfolioChat() {
         <button
           type="button"
           onClick={openChat}
-          className="field flex cursor-pointer items-center justify-between gap-3 text-left text-muted-foreground transition-colors hover:border-foreground"
+          className="ai-edge flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
-          Ask about my work…
+          <span className="flex items-center gap-2">
+            <Sparkles className="size-3.5 text-foreground" aria-hidden />
+            Ask AI about my work…
+          </span>
           <span className="font-mono text-xs">⌘K</span>
         </button>
       </div>
@@ -130,26 +134,28 @@ export function PortfolioChat() {
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-0.5">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-sm"
-                    onClick={clearChat}
-                    aria-label="Clear chat"
-                    title="Clear chat"
-                  >
-                    <RotateCcw className="size-4" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-sm"
-                    onClick={closeChat}
-                    aria-label="Close chat"
-                    title="Back to the project"
-                  >
-                    <X className="size-4" />
-                  </Button>
+                  <Tooltip label="Clear chat">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={clearChat}
+                      aria-label="Clear chat"
+                    >
+                      <RotateCcw className="size-4" />
+                    </Button>
+                  </Tooltip>
+                  <Tooltip label="Back to the project">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={closeChat}
+                      aria-label="Close chat"
+                    >
+                      <X className="size-4" />
+                    </Button>
+                  </Tooltip>
                 </div>
               </header>
 
@@ -206,12 +212,12 @@ export function PortfolioChat() {
             onClick={isOpen ? closeChat : openChat}
             aria-label={isOpen ? "Close portfolio chat" : "Open portfolio chat"}
             aria-expanded={isOpen}
-            className="size-10 rounded-full bg-background text-muted-foreground shadow-none hover:text-foreground dark:bg-background dark:hover:bg-muted"
+            className="ai-edge size-10 rounded-full text-muted-foreground hover:text-foreground"
           >
             {isOpen ? (
               <ChevronDown className="size-4" />
             ) : (
-              <MessageCircle className="size-4" />
+              <Sparkles className="size-4" />
             )}
           </Button>
         </motion.div>

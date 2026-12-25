@@ -25,10 +25,14 @@ export function Projects() {
   const shown = projects.find((project) => project.id === activeId) ?? null;
   const [peek, setPeek] = React.useState<Project | null>(null);
   const sidebarRef = React.useRef<HTMLDivElement>(null);
-  // Each click on a project sends a request; `fresh` is false after merely switching tabs.
+  // The first click on a project sends a request. `fresh` is false when nothing was sent: the
+  // response was already cached, or a tab was switched.
   const [sent, setSent] = React.useState({ request: "", fresh: false });
   const arrived = useArrival(sent.request);
   const done = !sent.fresh || arrived;
+  // Open tabs whose response has arrived once. Closing a tab drops its entry.
+  const [cache, setCache] = React.useState<ReadonlySet<string>>(new Set());
+  const cached = !!shown && !sent.fresh && cache.has(shown.id);
   // Below the sidebar breakpoint the preview opens as a panel over the page.
   const [open, setOpen] = React.useState(false);
 
@@ -40,8 +44,14 @@ export function Projects() {
     return () => query.removeEventListener("change", onChange);
   }, []);
 
+  /** Caches the project in view, if its response got here, before moving away from it. */
+  function remember() {
+    if (shown && done) setCache((last) => new Set(last).add(shown.id));
+  }
+
   /** Gives a file a tab (if it has none yet) and brings it into view. */
   function openTab(id: string) {
+    remember();
     setActiveId(id);
     setTabs((open) => (open.includes(id) ? open : [...open, id]));
     // The assistant covers the sidebar, so it makes way.
@@ -50,13 +60,19 @@ export function Projects() {
   }
 
   function show(project: Project) {
+    const hit = cache.has(project.id) || (project.id === activeId && done);
     openTab(project.id);
     setPeek(null);
-    setSent((last) => ({ request: `${project.id}:${Number(last.request.split(":")[1] ?? 0) + 1}`, fresh: true }));
+    setSent((last) =>
+      hit
+        ? { ...last, fresh: false }
+        : { request: `${project.id}:${Number(last.request.split(":")[1] ?? 0) + 1}`, fresh: true }
+    );
     if (!window.matchMedia(SIDEBAR_QUERY).matches) setOpen(true);
   }
 
   function select(id: string | null) {
+    remember();
     setActiveId(id);
     setSent((last) => ({ ...last, fresh: false }));
     sidebarRef.current?.scrollTo({ top: 0 });
@@ -68,6 +84,14 @@ export function Projects() {
     const left = tabs.filter((other) => other !== id);
     setTabs(left);
     if (activeId === id) select(left[index] ?? left[index - 1] ?? null);
+    // After select(), which caches the tab being left.
+    setCache((last) => new Set([...last].filter((other) => other !== id)));
+  }
+
+  function closeAll() {
+    setTabs([]);
+    select(null);
+    setCache(new Set());
   }
 
   // Files picked elsewhere (the explorer, the Resume link) open the same way.
@@ -85,9 +109,9 @@ export function Projects() {
     return () => window.removeEventListener(OPEN_FILE, onOpen);
   }, []);
 
-  // Keyed so that each project fades in and starts with "More" closed.
+  // Keyed so that each project starts with "More" closed. Only a fresh response slides in.
   const preview = shown ? (
-    <div key={shown.id} className="animate-in fade-in slide-in-from-right-8 duration-300 motion-reduce:animate-none">
+    <div key={shown.id} className={cn(!cached && "animate-in fade-in slide-in-from-right-8 duration-200 motion-reduce:animate-none")}>
       <div aria-busy={!done} className={cn("transition-opacity duration-200", !done && "opacity-40")}>
         <ProjectResponse project={shown} />
       </div>
@@ -148,7 +172,7 @@ export function Projects() {
         aria-label="Project and page details"
         className="fixed inset-y-0 right-0 z-30 hidden w-[26rem] flex-col border-l bg-background pb-[4.5rem] xl:flex 2xl:w-[36rem]"
       >
-        <SidebarTabs open={tabs.map(fileTab)} activeId={activeId} onSelect={select} onClose={close} />
+        <SidebarTabs open={tabs.map(fileTab)} activeId={activeId} onSelect={select} onClose={close} onCloseAll={closeAll} />
         {activeId === RESUME_FILE ? (
           <ResumeFile />
         ) : shown ? (
@@ -157,7 +181,7 @@ export function Projects() {
             role="tabpanel"
             className="scroll-contain min-h-0 flex-1 overflow-y-auto px-8 py-6 [scrollbar-width:none] 2xl:px-12"
           >
-            <RequestTrace key={sent.request + shown.id} done={done} instant={!sent.fresh} className="mb-5" />
+            <RequestTrace key={sent.request + shown.id} done={done} cached={cached} className="mb-5" />
             {preview}
           </div>
         ) : (
@@ -165,7 +189,7 @@ export function Projects() {
         )}
       </aside>
 
-      <ProjectSheet project={shown} request={sent.request} done={done} open={open} onClose={() => setOpen(false)} />
+      <ProjectSheet project={shown} request={sent.request} done={done} cached={cached} open={open} onClose={() => setOpen(false)} />
     </Section>
   );
 }
