@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <!-- A quiet editor prompt: no background, soft grey (lighter on dark tab bars) and the site's green. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A little ghost, edge to edge with no tile behind it. White on dark tab bars, ink on light ones; the eyes are holes. -->
   <style>
-    .ink { stroke: #6b6b6b }
-    .ok { stroke: #2f9e44 }
+    path { fill: #141414 }
     @media (prefers-color-scheme: dark) {
-      .ink { stroke: #b4b4b4 }
-      .ok { stroke: #58d068 }
+      path { fill: #f4f4f4 }
     }
   </style>
-  <path class="ink" d="M5 7l9 9-9 9"/>
-  <path class="ok" d="M18 25h10"/>
+  <path fill-rule="evenodd" d="M2 32V14a14 14 0 0 1 28 0v18l-4.67-4.5-4.66 4.5L16 27.5 11.33 32l-4.66-4.5zM7.5 14a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0zm10 0a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0z"/>
 </svg>
