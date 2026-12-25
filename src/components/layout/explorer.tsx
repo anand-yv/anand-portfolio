@@ -64,6 +64,7 @@ export function Explorer({ links, active }: { links: readonly { id: string; labe
           <Tooltip label="Expand all">
             <button
               type="button"
+              data-press="on"
               aria-label="Expand all folders"
               onClick={() => setAll(true)}
               className={tool}
@@ -75,6 +76,7 @@ export function Explorer({ links, active }: { links: readonly { id: string; labe
           <Tooltip label="Collapse all">
             <button
               type="button"
+              data-press="on"
               aria-label="Collapse all folders"
               onClick={() => setAll(false)}
               className={tool}
@@ -86,6 +88,7 @@ export function Explorer({ links, active }: { links: readonly { id: string; labe
       </div>
       <button
         type="button"
+        data-press="none"
         aria-expanded={rootOpen}
         onClick={() => setRootOpen((open) => !open)}
         className="mt-3 flex w-full cursor-pointer items-center gap-1.5 py-1 pl-3 text-left text-muted-foreground transition-colors hover:text-foreground"
@@ -131,6 +134,7 @@ export function Explorer({ links, active }: { links: readonly { id: string; labe
                           <Tooltip label={project.title} side="right">
                             <button
                               type="button"
+                              data-press="none"
                               onClick={() => openFile(project.id)}
                               className={cn(row, idle, "cursor-pointer pl-2 text-[0.6875rem]")}
                             >

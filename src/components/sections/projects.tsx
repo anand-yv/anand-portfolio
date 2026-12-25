@@ -132,6 +132,7 @@ export function Projects() {
             <li key={project.id}>
               <button
                 type="button"
+                data-press="none"
                 aria-pressed={selected}
                 onClick={() => show(project)}
                 onMouseEnter={() => setPeek(project)}
@@ -139,7 +140,7 @@ export function Projects() {
                 onFocus={(e) => e.currentTarget.matches(":focus-visible") && setPeek(project)}
                 onBlur={() => setPeek(null)}
                 className={cn(
-                  "group relative flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-muted",
+                  "group relative flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-muted active:bg-muted",
                   selected && "bg-muted before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-foreground"
                 )}
               >

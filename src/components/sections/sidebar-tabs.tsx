@@ -66,7 +66,8 @@ export function SidebarTabs({
         className="relative flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]"
       >
         <div className={cn(tab, activeId === null ? on : off)}>
-          <button type="button" role="tab" aria-selected={activeId === null} onClick={() => onSelect(null)} className="cursor-pointer px-4 py-2">
+          <button type="button" data-press="none"
+ role="tab" aria-selected={activeId === null} onClick={() => onSelect(null)} className="cursor-pointer px-4 py-2">
             {section}.json
           </button>
         </div>
@@ -80,6 +81,7 @@ export function SidebarTabs({
             <Tooltip label={file.title}>
               <button
                 type="button"
+                data-press="none"
                 role="tab"
                 aria-selected={activeId === file.id}
                 onClick={() => onSelect(file.id)}
@@ -104,7 +106,8 @@ export function SidebarTabs({
         <Tooltip label="Close all tabs">
           <button
             type="button"
-            aria-label="Close all tabs"
+            data-press="on"
+          aria-label="Close all tabs"
             onClick={onCloseAll}
             className="flex w-9 shrink-0 cursor-pointer items-center justify-center border-l text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >

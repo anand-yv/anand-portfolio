@@ -5,22 +5,20 @@ import { AskIcon } from "@/components/ai/ask-icon";
 import { useChat } from "@/lib/chat-context";
 import { cn } from "@/lib/utils";
 
-const LEFT = [
+const SECTIONS = [
   { id: "about", label: "About", Icon: User },
   { id: "projects", label: "Projects", Icon: FolderGit2 },
   { id: "experience", label: "Career", Icon: Briefcase },
-] as const;
-const RIGHT = [
   { id: "skills", label: "Skills", Icon: Layers },
   { id: "contact", label: "Contact", Icon: Mail },
 ] as const;
 
-const item = "flex flex-auto flex-col items-center gap-1 rounded-xl py-2 font-mono text-[0.625rem] transition-colors";
+const item = "flex h-12 flex-auto flex-col items-center justify-center gap-1 rounded-full font-mono text-[0.625rem] transition-colors active:bg-muted";
 
 /** The phone's menu: a floating bar at the foot of the screen, where a thumb already is. */
 export function MobileDock({ active }: { active: string }) {
   const { openChat } = useChat();
-  const link = ({ id, label, Icon }: (typeof LEFT | typeof RIGHT)[number]) => (
+  const link = ({ id, label, Icon }: (typeof SECTIONS)[number]) => (
     <a
       key={id}
       href={`#${id}`}
@@ -32,17 +30,20 @@ export function MobileDock({ active }: { active: string }) {
     </a>
   );
 
-  return (
-    <nav
-      aria-label="Main"
-      className="fixed inset-x-2 mx-auto max-w-[22rem] bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 flex items-center gap-0.5 rounded-2xl border bg-background/90 p-1 shadow-lg backdrop-blur sm:hidden"
-    >
-      {LEFT.map(link)}
-      <button type="button" onClick={openChat} className={cn(item, "cursor-pointer text-muted-foreground")}>
-        <AskIcon className="size-[1.125rem]" />
-        Ask AI
+    return (
+    <div className="fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-[24rem] items-center gap-2 sm:hidden">
+      <nav aria-label="Main" className="flex h-14 min-w-0 flex-1 items-center rounded-full border bg-card/95 px-1 shadow-lg backdrop-blur">
+        {SECTIONS.map(link)}
+      </nav>
+      {/* Apart from the bar: it opens the assistant, it is not one more place on the page. */}
+      <button
+        type="button"
+        onClick={openChat}
+        aria-label="Ask AI"
+        className="flex size-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-foreground text-background shadow-lg"
+      >
+        <AskIcon className="size-6" />
       </button>
-      {RIGHT.map(link)}
-    </nav>
+    </div>
   );
 }

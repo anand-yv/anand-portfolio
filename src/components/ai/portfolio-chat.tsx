@@ -50,12 +50,7 @@ export function PortfolioChat() {
   const matches = (query: string) => typeof window !== "undefined" && window.matchMedia(query).matches;
   const phone = matches("(max-width: 639px)");
   const wide = matches("(min-width: 1280px)");
-  const hidden = phone || wide ? { opacity: 0, y: 24 } : { opacity: 0, scale: 0.92, y: 8 };
-
-  // openChat focuses the box itself; this covers a panel that was not yet on the page then.
-  const focusInput = () => {
-    if (isOpen) inputRef.current?.focus({ preventScroll: true });
-  };
+  const hidden = phone ? { y: "100%" } : wide ? { opacity: 0, y: 24 } : { opacity: 0, scale: 0.92, y: 8 };
 
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -116,9 +111,9 @@ export function PortfolioChat() {
               key="cover"
               aria-hidden
               className="fixed inset-x-0 -bottom-[100vh] -top-[100vh] touch-none bg-background sm:hidden"
-              // Fades with the panel. Gone at once on close.
+              // Only once the panel has slid up, or the page would blink out ahead of it. Gone at once on close.
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { duration: reduced ? 0 : 0.22 } }}
+              animate={{ opacity: 1, transition: { delay: reduced ? 0 : 0.36, duration: 0.1 } }}
               exit={{ opacity: 0, transition: { duration: 0 } }}
             />
           ) : null}
@@ -137,9 +132,8 @@ export function PortfolioChat() {
               aria-modal={!wide}
               aria-labelledby="portfolio-chat-title"
               initial={reduced ? false : hidden}
-              animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
-              exit={reduced ? undefined : { ...hidden, transition: { duration: 0.14, ease: [0.4, 0, 1, 1] } }}
-              onAnimationComplete={focusInput}
+              animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: phone ? 0.36 : 0.22, ease: phone ? [0.4, 0, 0.2, 1] : [0.22, 1, 0.36, 1] } }}
+              exit={reduced ? undefined : { ...hidden, transition: { duration: phone ? 0.22 : 0.14, ease: [0.4, 0, 1, 1] } }}
             >
               <header className="flex shrink-0 items-center justify-between gap-2 border-b px-4 py-3 max-sm:pt-[max(0.75rem,env(safe-area-inset-top))]">
                 <div className="min-w-0">

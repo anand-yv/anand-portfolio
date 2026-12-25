@@ -120,6 +120,37 @@
   }
 }
 
+/*
+ * Press feedback: what is tapped gives a little. On phones that is every button (wide rows mark
+ * themselves data-press="none" and tint instead); with a mouse, only those marked data-press="on".
+ */
+@layer base {
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-press="on"]:active {
+    scale: 0.95;
+  }
+  @media (max-width: 639px) {
+    :is(button, .btn, nav a):not(:disabled, [data-press="none"]):active {
+      scale: 0.95;
+    }
+    /* small text and icon links dim */
+    a:not(.btn, nav a):active,
+    summary:active {
+      opacity: 0.6;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-press="on"]:active,
+    :is(button, .btn, nav a):active {
+      scale: none;
+    }
+  }
+}
+
 /* Thin scrollbars in the theme's own greys, without the up and down buttons. */
 ::-webkit-scrollbar {
   width: 8px;

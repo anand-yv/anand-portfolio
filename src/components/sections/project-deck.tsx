@@ -47,9 +47,10 @@ export function ProjectDeck({ onOpen }: { onOpen: (project: Project) => void }) 
           <li key={project.id} className="flex w-full shrink-0 snap-center">
             <button
               type="button"
+              data-press="none"
               onClick={() => onOpen(project)}
               className={cn(
-                "flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border bg-card text-left transition duration-300 motion-reduce:transition-none",
+                "group flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border bg-card text-left transition duration-300 motion-reduce:transition-none",
                 i !== index && "scale-95 opacity-50"
               )}
             >
@@ -77,7 +78,7 @@ export function ProjectDeck({ onOpen }: { onOpen: (project: Project) => void }) 
                 <span className="truncate font-mono text-[0.6875rem] text-muted-foreground">
                   {project.technologies.slice(0, 4).join(" · ")}
                 </span>
-                <span className="btn btn-primary mt-auto w-full py-2">Open →</span>
+                <span className="btn btn-primary mt-auto w-full py-2 group-active:opacity-80">Open →</span>
               </span>
             </button>
           </li>
