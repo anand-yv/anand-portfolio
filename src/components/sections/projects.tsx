@@ -3,7 +3,9 @@
 import * as React from "react";
 import Image from "next/image";
 import { Section } from "@/components/layout/section";
+import { ProjectDeck } from "@/components/sections/project-deck";
 import { ProjectResponse } from "@/components/sections/project-response";
+import { ProjectViewToggle, useProjectView } from "@/components/sections/project-view";
 import { ProjectSheet } from "@/components/sections/project-sheet";
 import { RequestTrace, useArrival } from "@/components/sections/request-trace";
 import { SidebarConsole } from "@/components/sections/sidebar-console";
@@ -18,6 +20,7 @@ import type { Project } from "@/types";
 const fileTab = (id: string) => ({ id, label: id, title: projects.find((project) => project.id === id)?.title ?? id });
 export function Projects() {
   const { closeChat } = useChat();
+  const [view, setView] = useProjectView();
   // Nothing is open until something is clicked. `tabs` are the files with a tab in the sidebar, in
   // the order they were opened, and `activeId` the one in view. `peek` is the row under the pointer.
   const [tabs, setTabs] = React.useState<string[]>([]);
@@ -119,8 +122,10 @@ export function Projects() {
   ) : null;
 
   return (
-    <Section id="projects" index="02" title="Projects">
-      <ul className="divide-y border-y">
+    <Section id="projects" index="02" title="Projects" action={<ProjectViewToggle view={view} onChange={setView} />}>
+      {view === "cards" ? <ProjectDeck onOpen={show} /> : null}
+
+      <ul className={cn("divide-y border-y", view === "cards" && "max-sm:hidden")}>
         {projects.map((project) => {
           const selected = project.id === shown?.id;
           return (

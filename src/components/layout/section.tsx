@@ -9,6 +9,7 @@ export function Section({
   id,
   index,
   title,
+  action,
   className,
   children,
 }: {
@@ -16,6 +17,8 @@ export function Section({
   index: string;
   /** Small heading above the content. Leave out for the intro. */
   title?: string;
+  /** A control at the right end of the heading. */
+  action?: React.ReactNode;
   className?: string;
   children: React.ReactNode;
 }) {
@@ -30,6 +33,7 @@ export function Section({
       >
         {index}
       </span>
+      {action ? <div className="absolute right-0 top-[1.4rem] sm:top-[2.4rem]">{action}</div> : null}
       {title ? <h2 className="mb-6 text-sm font-medium text-muted-foreground">{title}</h2> : null}
       {children}
     </section>

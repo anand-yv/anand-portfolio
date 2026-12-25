@@ -98,7 +98,7 @@ export default function RootLayout({
               <SmoothScroll />
               <Intro />
               <Navbar />
-              <main className="pt-14 lg:pt-0">{children}</main>
+              <main className="pt-14 max-sm:pb-20 lg:pt-0">{children}</main>
               <PortfolioChatDynamic />
             </ChatProvider>
           </TooltipProvider>
