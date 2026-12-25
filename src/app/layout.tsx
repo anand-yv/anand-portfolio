@@ -26,7 +26,7 @@ const SITE_URL = "https://helloanand.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "Anand Yadav | Full-Stack Software Engineer",
+  title: "Anand Yadav",
   description:
     "Backend-strong Full-Stack Software Engineer specializing in Spring Boot and React. Building scalable REST APIs, robust database architectures, and seamless user experiences.",
   keywords: [
