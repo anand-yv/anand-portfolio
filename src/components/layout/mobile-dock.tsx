@@ -1,6 +1,7 @@
 "use client";
 
-import { Briefcase, FolderGit2, Layers, Mail, Sparkles, User } from "lucide-react";
+import { Briefcase, FolderGit2, Layers, Mail, User } from "lucide-react";
+import { AskIcon } from "@/components/ai/ask-icon";
 import { useChat } from "@/lib/chat-context";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,7 @@ const RIGHT = [
   { id: "contact", label: "Contact", Icon: Mail },
 ] as const;
 
-const item = "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl py-2 font-mono text-[0.625rem] transition-colors";
+const item = "flex flex-auto flex-col items-center gap-1 rounded-xl py-2 font-mono text-[0.625rem] transition-colors";
 
 /** The phone's menu: a floating bar at the foot of the screen, where a thumb already is. */
 export function MobileDock({ active }: { active: string }) {
@@ -34,11 +35,11 @@ export function MobileDock({ active }: { active: string }) {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 flex items-center gap-0.5 rounded-2xl border bg-background/90 p-1 shadow-lg backdrop-blur sm:hidden"
+      className="fixed inset-x-2 mx-auto max-w-[22rem] bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-40 flex items-center gap-0.5 rounded-2xl border bg-background/90 p-1 shadow-lg backdrop-blur sm:hidden"
     >
       {LEFT.map(link)}
-      <button type="button" onClick={openChat} className={cn(item, "ai-edge cursor-pointer text-foreground")}>
-        <Sparkles className="size-[1.125rem]" aria-hidden />
+      <button type="button" onClick={openChat} className={cn(item, "cursor-pointer text-muted-foreground")}>
+        <AskIcon className="size-[1.125rem]" />
         Ask AI
       </button>
       {RIGHT.map(link)}

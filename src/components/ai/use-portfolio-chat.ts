@@ -198,7 +198,7 @@ export function usePortfolioChat() {
   );
 
   const handleKeyDown = React.useCallback(
-    (event: React.KeyboardEvent<HTMLInputElement>) => {
+    (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
       if (event.key === "ArrowUp") {
         event.preventDefault();
         if (!inputHistory.length) return;

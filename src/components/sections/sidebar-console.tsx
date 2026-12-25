@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { ProjectImage } from "@/components/project-image";
 import { useActiveSection } from "@/components/layout/navbar";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
@@ -127,7 +127,7 @@ export function SidebarConsole({ peek, onOpen }: { peek: Project | null; onOpen:
         <>
           <div key={peek.id} className="animate-in fade-in min-h-0 flex-1 overflow-hidden p-8 leading-7 duration-200 motion-reduce:animate-none">
             {peek.imageUrl ? (
-              <Image src={peek.imageUrl} alt="" width={1363} height={852} className="h-auto w-full rounded-md border opacity-60" />
+              <ProjectImage src={peek.imageUrl} alt="" width={1363} height={852} className="h-auto w-full rounded-md border opacity-60" />
             ) : null}
             <p className="mt-3 text-foreground">{peek.title}</p>
             <p className="mt-1 mb-3 font-sans text-sm leading-6">{peek.description}</p>

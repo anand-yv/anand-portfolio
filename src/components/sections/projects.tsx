@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { ProjectImage } from "@/components/project-image";
 import { Section } from "@/components/layout/section";
 import { ProjectDeck } from "@/components/sections/project-deck";
 import { ProjectResponse } from "@/components/sections/project-response";
@@ -151,7 +151,8 @@ export function Projects() {
                   </span>
                 </span>
                 {project.imageUrl ? (
-                  <Image
+                  <ProjectImage
+                    compact
                     src={project.imageUrl}
                     alt=""
                     width={1363}

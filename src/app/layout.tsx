@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/lib/theme-provider";
@@ -64,6 +64,9 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
+
+// Android: the keyboard shrinks the page, so whatever is pinned to the foot sits right on it.
+export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 export default function RootLayout({
   children,
