@@ -1,19 +1,19 @@
 # Anand Yadav — Developer Portfolio
 
-A modern, production-quality developer portfolio built with **Next.js** (App Router), **TypeScript**, **Tailwind CSS**, and **shadcn/ui**. Live at **https://helloanand.vercel.app**. Pre-rendered page plus a small serverless API route for the AI chat. This README is the single source of truth: architecture, folder structure, optimizations, and how to run or deploy.
+A modern, production-quality developer portfolio built with **Next.js** (App Router), **TypeScript**, **Tailwind CSS**, and **shadcn/ui**. Live at **https://helloanand.vercel.app**. Pre-rendered page plus a small serverless API route for the AI chat. This README covers the features, architecture, folder structure, and how to run or deploy.
 
 ---
 
 ## ✨ Features
 
-- 🎨 **Modern UI** — Clean, professional layout with dark/light/system theme
-- 📱 **Fully responsive** — Mobile-first, works on all screen sizes
-- 🔍 **SEO-friendly** — Metadata, Open Graph, semantic HTML
-- ⚡ **Pre-rendered page** — Fast loads; only the chat endpoint runs server-side
+- 🎨 **Editor-style design** — Black and white plus one green, light/dark/system theme
+- 📱 **App-like on phones** — Bottom dock you can tap or slide along, swipeable project cards, bottom sheets
+- 🖥️ **Wide-screen workspace** — File-explorer menu on the left, tabbed sidebar on the right
+- 🗂️ **Projects as requests** — Each one is a `GET /id` that opens with a client → api → service → db trace
 - 🤖 **AI chat** — Gemini-powered assistant that answers questions about the portfolio
+- ⚡ **Pre-rendered page** — Only the chat endpoint runs server-side
+- ♿ **Reduced motion** — Animations and the intro respect the system setting
 - 📘 **Type-safe** — Full TypeScript and shared types for content
-- ♿ **Accessible** — WCAG-oriented components (Radix-based)
-- 🚀 **Performance-focused** — LCP and bundle optimizations applied
 
 ---
 
@@ -27,18 +27,16 @@ A modern, production-quality developer portfolio built with **Next.js** (App Rou
 | UI | shadcn/ui (Radix primitives, CVA, Lucide icons) |
 | Theme | next-themes |
 | AI | Gemini API via a server-side route (`/api/portfolio-chat`) |
-| Motion | `motion` (Framer Motion) with reduced-motion support |
+| Motion | `motion` (Framer Motion), Lenis for wheel scrolling |
 | Hosting | Vercel — https://helloanand.vercel.app |
 
 ---
 
 ## 📁 Folder Structure
 
-Exact layout of the project so you can navigate and understand where everything lives.
-
 ```
 anand-portfolio/
-├── public/                      # resume.pdf and static assets
+├── public/                      # resume.pdf and project screenshots (projects/)
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx           # Fonts, metadata, providers, Navbar, chat
@@ -48,16 +46,16 @@ anand-portfolio/
 │   │   └── api/portfolio-chat/route.ts  # Gemini chat endpoint (server)
 │   │
 │   ├── components/
-│   │   ├── ai/                  # Floating portfolio chat (client)
-│   │   ├── layout/              # navbar, footer, intro, section, smooth-scroll, theme-toggle
-│   │   ├── sections/            # intro-section, projects (+ project-response), experience,
-│   │   │                        # skills, contact (+ contact-form), resume-link
-│   │   ├── ui/                  # button, dialog
+│   │   ├── ai/                  # Portfolio chat (client)
+│   │   ├── layout/              # navbar, mobile-dock, explorer, section, intro, footer, theme-toggle, smooth-scroll
+│   │   ├── sections/            # One per page block, plus the project deck, sheet and sidebar parts
+│   │   ├── ui/                  # button, dialog, tooltip
+│   │   ├── project-image.tsx    # Screenshot with a fallback if it fails to load
 │   │   └── resume-dialog.tsx    # Resume PDF modal
 │   │
 │   ├── data/                    # Content: personal, about, projects, experience, skills, education
-│   ├── hooks/use-reduced-motion.ts
-│   ├── lib/                     # utils (cn), theme-provider, chat-context
+│   ├── hooks/                   # use-reduced-motion, use-visible-area
+│   ├── lib/                     # utils, theme-provider, chat context/guard/directives, editor-files
 │   └── types/index.ts           # Shared interfaces
 │
 ├── .env.sample                  # GEMINI_API_KEY placeholder
@@ -67,17 +65,6 @@ anand-portfolio/
 └── README.md
 ```
 
-### 📌 What goes where
-
-- **`app/`** — Routes and root layout. One page (`page.tsx`) that composes sections.
-- **`components/layout/`** — Navbar, footer, section, intro, theme toggle. Shared across the app.
-- **`components/sections/`** — One component per block on the page (Intro, Projects, Skills, etc.).
-- **`components/ui/`** — Buttons and dialogs. Reusable and/or from shadcn.
-- **`components/ai/`** — Floating chat widget.
-- **`data/`** — All copy and structured content. Edit here to change what the site says.
-- **`lib/`** — Utilities and providers (e.g. `cn`, ThemeProvider).
-- **`types/`** — TypeScript interfaces used by `data/` and components.
-
 ---
 
 ## 🏗️ Architecture & approach
@@ -85,13 +72,13 @@ anand-portfolio/
 ### Pre-rendered page with one API route
 
 - The main portfolio page is still **fully pre-rendered** for fast loads.
-- For the floating portfolio chat, we use a **small Next.js API route** on Vercel to securely call Gemini (your API key stays on the server).
+- For the portfolio chat, we use a **small Next.js API route** on Vercel to securely call Gemini (your API key stays on the server).
 - Content lives in TypeScript files under `src/data/` — type-safe and version-controlled.
 
 ### Server vs client components
 
-- **Server Components** (default in App Router): intro, Experience, Skills, Contact, Section, Footer. They render on the server and send no JS for that tree.
-- **Client Components** (`"use client"`): only where needed — ThemeProvider, Navbar, ThemeToggle, Intro, Projects, ContactForm, PortfolioChat, Dialog, etc.
+- **Server Components** (default in App Router): the About intro, Experience, Skills, Section, Footer. They render on the server and send no JS of their own.
+- **Client Components** (`"use client"`): only where needed — ThemeProvider, Navbar, ThemeToggle, MobileDock, the intro animation, Projects, Contact, PortfolioChat, dialogs, etc.
 
 ### Data flow
 
@@ -113,7 +100,7 @@ These are the main performance and UX decisions. Useful for learning how a produ
 
 ### 1. 🎯 LCP (Largest Contentful Paint)
 
-- The intro text is a **Server Component**, so it is in the first HTML and does not wait for React.
+- The About text is a **Server Component**, so it is in the first HTML and does not wait for React.
 
 ### 2. 🔤 Fonts not blocking paint
 
@@ -135,12 +122,13 @@ These are the main performance and UX decisions. Useful for learning how a produ
 
 ## 🚀 Quick start
 
-**Prerequisites:** Node.js 18+, npm (or yarn/pnpm).
+**Prerequisites:** Node.js 20.9+ and npm.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/anand-yv/anand-portfolio.git
 cd anand-portfolio
 npm install
+cp .env.sample .env   # add your GEMINI_API_KEY for the chat
 npm run dev
 ```
 
@@ -158,6 +146,8 @@ This is a regular Next.js build (not a static export), because the chat API rout
 npm start
 ```
 
+Run `npm run lint` to check the code.
+
 ---
 
 ## ✏️ Editing content
@@ -167,6 +157,7 @@ All copy and structured data live under **`src/data/`**. Update these files and 
 | File | What to edit |
 |------|----------------|
 | **`personal.ts`** | Name, title, location, email, bio, GitHub, LinkedIn, resume path |
+| **`about.ts`** | The paragraphs under the greeting |
 | **`projects.ts`** | Add/remove/edit projects (title, description, tech, links, highlights) |
 | **`experience.ts`** | Work history (company, role, dates, bullets, tech) |
 | **`skills.ts`** | Skills and categories (backend, frontend, database, tools, other) |
@@ -195,7 +186,7 @@ Edit **`src/app/layout.tsx`** — `metadata` object and `SITE_URL` (currently `h
 
 - **Netlify / Render / etc.:** Use their Next.js support so that the `/api/portfolio-chat` route runs as a serverless function.
 
-If you add environment variables (for example, `GEMINI_API_KEY` for the floating chat), set them in the host’s dashboard and **do not** prefix them with `NEXT_PUBLIC_` so they stay server-side only.
+If you add environment variables (for example, `GEMINI_API_KEY` for the chat), set them in the host’s dashboard and **do not** prefix them with `NEXT_PUBLIC_` so they stay server-side only.
 
 ---
 
@@ -204,14 +195,15 @@ If you add environment variables (for example, `GEMINI_API_KEY` for the floating
 - **Look:** one narrow column, lots of space, numbered sections, Geist and Geist Mono only. Colours are tokens in `src/app/globals.css` (black and white plus one green, `--ok`), with the shared `.link`, `.btn` and `.field` classes.
 - **Sections:** each uses `src/components/layout/section.tsx`. Order: About, Projects, Experience (with Education), Skills, Contact.
 - **Intro:** `src/components/layout/intro.tsx`: bug, fix, deploy, live. First visit only, any click or key skips it, off for reduced motion.
-- **Menu:** on wide screens it is drawn as a file explorer (`src/components/layout/explorer.tsx`).
-- **Projects:** "send request". Each project is a `GET /id` row; picking one opens it with a client → api → service → db trace. Set `imageUrl`, `liveUrl` and `liveLabel` in `src/data/projects.ts`.
-- **Right sidebar** (1280px and up): editor tabs for opened projects and the resume, beside a JSON view of the section being read, until a project or the assistant is opened. Smaller screens open a project in a bottom sheet or drawer.
+- **Menu:** a file explorer on wide screens (1024px and up, `explorer.tsx`), a top bar with a drop-down on tablets, and a floating bottom dock on phones (below 640px, `mobile-dock.tsx`).
+- **Phone dock:** tap an item, or slide a finger along the bar to move through the sections. The Ask AI button sits beside it.
+- **Projects:** each project is a `GET /id` row. On phones the default is a swipeable card deck with a dial, with a switch to the list (the choice is remembered). Set `imageUrl`, `liveUrl` and `liveLabel` in `src/data/projects.ts`.
+- **Right sidebar** (1280px and up): editor tabs for opened projects and the resume, beside a JSON view of the section being read. Smaller screens open a project in a bottom sheet (phones) or side drawer.
 - **Contact:** `contact-form.tsx` has no backend; it opens a pre-filled draft in the visitor's email app (`mailto:`).
 
-## 🤖 Floating portfolio chat (Gemini)
+## 🤖 Portfolio chat (Gemini)
 
-A chat widget (bottom-right, or `Ctrl/Cmd + K`) that answers questions about this portfolio.
+An assistant that answers questions about this portfolio. Open it with `Ctrl/Cmd + K`, or from the sidebar prompt (wide screens), the floating or top-bar button (tablets and laptops), or the dock button (phones, where it fills the screen).
 
 - **Frontend:** `src/components/ai/*`. Streams the reply as it arrives, renders Markdown, and keeps the conversation in `sessionStorage` for the tab session. It has retry-on-error, a copy button, starter questions, and follow-up suggestions.
 - **Rich answers:** the model can end a reply with directive lines (`[[project:<id>]]`, `[[goto:<section>]]`, `[[email]]`, `[[resume]]`, `[[ask: a | b]]`). `src/lib/chat-directives.ts` parses and **validates** them against `src/data/*`, so the UI can show a project card, scroll buttons, an email button or follow-up chips. Unknown directives are ignored.
@@ -222,7 +214,7 @@ A chat widget (bottom-right, or `Ctrl/Cmd + K`) that answers questions about thi
   - Validates input (800 chars per message, last 6 turns) and rate-limits to 8 requests/minute per IP (best-effort, per serverless instance).
   - Logs server-side errors (missing key, upstream failures, guard cuts, abnormal finish reasons) to the function logs. If Google's quota is exhausted the visitor sees "the assistant is busy, try again in a minute" (HTTP 503), not a generic failure.
 
-**Availability:** the intro reads `personalInfo.availability` in `src/data/personal.ts` (`open` + `text`). Set `open: false` to hide it.
+**Availability:** the About section reads `personalInfo.availability` in `src/data/personal.ts` (`open` + `text`). Set `open: false` to hide it.
 
 > **Free-tier limit:** the Gemini free tier allows only about **20 requests per day per model**, and this route tries two models, so roughly 40 chat messages a day across all visitors before everyone gets the "busy" message. For a public portfolio, enable billing on the key in Google AI Studio (this chat costs very little) or the assistant will go quiet on busy days.
 
@@ -267,7 +259,7 @@ The key is **never exposed to the browser**; all Gemini calls go through the ser
 |-------|----------------|
 | Build fails | Run `npm run build` and read the error. Ensure types in `src/types/index.ts` match the data in `src/data/`. |
 | Theme not switching | Ensure `ThemeProvider` wraps the app in `layout.tsx` and `suppressHydrationWarning` is on `<html>`. |
-| LCP or performance | Use a production build (`npm run build` then `npm start`). The intro text should be server-rendered. |
+| LCP or performance | Use a production build (`npm run build` then `npm start`). The About text should be server-rendered. |
 | Styles missing | Confirm `globals.css` is imported in `layout.tsx` and Tailwind/PostCSS are set up (`postcss.config.mjs`). |
 
 ---
@@ -289,7 +281,3 @@ MIT.
 ## 👤 Author
 
 **Anand Yadav** — [GitHub](https://github.com/anand-yv) · [LinkedIn](https://www.linkedin.com/in/anandyv/)
-
----
-
-*This README is the single source of truth: architecture, folder structure, optimizations, and deployment — all in one place.*
