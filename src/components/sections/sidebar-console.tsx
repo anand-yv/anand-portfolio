@@ -80,6 +80,9 @@ const TITLES: Record<string, string> = {
 /** A comment in the editor: where the sidebar says in plain words what it is showing. */
 const comment = (words: string) => <span className="italic text-muted-foreground/80">{`// ${words}`}</span>;
 
+/** The one comment that asks for something, so it is coloured to be seen among the rest. */
+const hint = (words: string) => <span className="font-medium text-ok">{`// ${words}`}</span>;
+
 /** Numbered lines and a status bar, so the sidebar reads as an editor under its tabs. */
 function Editor({ file, lines, status }: { file: string; lines: Line[]; status: string }) {
   return (
@@ -132,7 +135,7 @@ export function SidebarConsole({ peek, onOpen }: { peek: Project | null; onOpen:
             <p className="mt-3 text-foreground">{peek.title}</p>
             <p className="mt-1 mb-3 font-sans text-sm leading-6">{peek.description}</p>
             <p>{peek.technologies.slice(0, 4).join(" · ")}</p>
-            <p className="mt-4">{comment("click to open")}</p>
+            <p className="mt-4">{hint("click to open")}</p>
           </div>
         </>
       ) : (
@@ -145,7 +148,7 @@ export function SidebarConsole({ peek, onOpen }: { peek: Project | null; onOpen:
             { value: "{" },
             ...body(section, onOpen).map((line) => ({ ...line, indent: (line.indent ?? 0) + 1 })),
             { value: "}" },
-            { value: comment("Click a project to open it.") },
+            { value: hint("Click a project to open it.") },
           ]}
         />
       )}
