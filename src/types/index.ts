@@ -7,6 +7,8 @@ export interface PersonalInfo {
   linkedin?: string;
   bio: string;
   resumeUrl?: string;
+  /** A booking page (Google appointment schedule, Cal.com) for the "Schedule a call" button. */
+  bookingUrl?: string;
   /** Shown in the hero pill and used by the chat assistant. */
   availability?: { open: boolean; text: string };
 }

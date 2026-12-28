@@ -26,11 +26,13 @@ Shrinking the desktop layout would have felt wrong, so the phone gets its own co
 
 ## The assistant
 
-It answers from the same files that render the site (`src/data/`), so the two cannot drift apart. A public text box wired to a language model needs some guarding:
+A cheerful guide that answers from the same files that render the site (`src/data/`), so the two cannot drift apart. Common questions (skills, experience, projects, contact) have ready answers in the browser, so they appear at once and use no model quota. Skills, experience, education and contact show up as cards. A public text box wired to a language model needs some guarding:
 
 ```mermaid
 flowchart LR
-    Q[Question] --> L{"Rate limit<br/>and length check"}
+    Q[Question] --> R{"Ready answer?"}
+    R -- yes --> A
+    R -- no --> L{"Rate limit<br/>and length check"}
     L --> C{"Prompt injection<br/>or secrets?"}
     C -- yes --> F[Fixed reply]
     C -- no --> M[Gemini]
@@ -40,7 +42,7 @@ flowchart LR
 
 - Suspicious questions never reach the model.
 - The reply is checked while it streams, and cut off if it starts describing its own instructions.
-- The model can suggest project cards and buttons. Each suggestion is checked against real data before it is shown.
+- The model can ask for cards and buttons by name. Their contents always come from the site's data.
 - The API key stays on the server.
 
 The limit is 8 requests a minute per visitor. It is held in memory on each serverless instance, so it slows abuse down but is not a hard cap.

@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { ChatMessage } from "@/components/ai/chat-message-list";
 import { parseAnswer } from "@/lib/chat-directives";
+import { instantAnswer } from "@/lib/chat-instant";
 
 export type ChatTurn = {
   role: "user" | "assistant";
@@ -11,16 +12,17 @@ export type ChatTurn = {
 
 const STORAGE_KEY = "portfolio-chat-v1";
 
+// Each of these has a ready answer, so the first tap replies at once.
 const STARTER_PROMPTS = [
-  "What's Anand's strongest skill?",
-  "Tell me about the Flight Booking project",
+  "What does Anand do?",
+  "What are his skills?",
   "Is Anand open to work?",
   "How can I contact Anand?",
 ] as const;
 
-const FRIENDLY_ERROR = "I couldn't reach the assistant just now.";
-const RATE_LIMITED = "You're sending messages quickly. Please wait a minute and try again.";
-const BUSY = "The assistant is busy right now. Please try again in a minute.";
+const FRIENDLY_ERROR = "Oops, my brain hiccuped. 😅 Mind trying that again?";
+const RATE_LIMITED = "Whoa, speedy! 🐢 Give me a minute and try again.";
+const BUSY = "It's a bit crowded in here right now. 😅 Try again in a minute?";
 
 function historyFrom(messages: ChatMessage[]): ChatTurn[] {
   const turns: ChatTurn[] = [];
@@ -77,7 +79,10 @@ export function usePortfolioChat() {
   React.useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
-    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    // The latest question goes to the top, so a long answer is read from its start.
+    const question = Array.from(el.querySelectorAll<HTMLElement>("[data-question]")).pop();
+    const top = question ? question.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 12 : el.scrollHeight;
+    el.scrollTo({ top, behavior: "smooth" });
   }, [messages, isSubmitting]);
 
   const clearChat = React.useCallback(() => {
@@ -104,7 +109,7 @@ export function usePortfolioChat() {
       );
 
     try {
-      const response = await fetch("/api/portfolio-chat", {
+      const response = await fetch("/api/portfolio-chat/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text, history }),
@@ -153,17 +158,21 @@ export function usePortfolioChat() {
       const userId = nextId.current++;
       const loadingId = nextId.current++;
       const history = historyFrom(messages);
+      const ready = instantAnswer(text);
+      const parsed = ready ? parseAnswer(ready) : null;
 
       setMessages((prev) => [
         ...prev,
         { id: userId, role: "user", content: text },
-        { id: loadingId, role: "assistant", content: "", isLoading: true },
+        parsed
+          ? { id: loadingId, role: "assistant", ...parsed, content: parsed.text }
+          : { id: loadingId, role: "assistant", content: "", isLoading: true },
       ]);
       setInputHistory((prev) => [...prev, text]);
       setHistoryIndex(null);
       setInput("");
 
-      await request(text, history, loadingId);
+      if (!parsed) await request(text, history, loadingId);
     },
     [isSubmitting, messages, request]
   );

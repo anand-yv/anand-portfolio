@@ -144,7 +144,7 @@ export function PortfolioChat() {
                     Portfolio assistant
                   </h2>
                   <p className="truncate font-mono text-xs text-muted-foreground">
-                    ask me about Anand&apos;s work
+                    chill answers about Anand&apos;s work
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-0.5">

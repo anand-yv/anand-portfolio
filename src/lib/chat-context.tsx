@@ -10,7 +10,6 @@ type ChatContextValue = {
   isOpen: boolean;
   openChat: () => void;
   closeChat: () => void;
-  toggleChat: () => void;
 };
 
 const ChatContext = React.createContext<ChatContextValue | null>(null);
@@ -25,11 +24,10 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     document.getElementById(CHAT_INPUT_ID)?.focus({ preventScroll: true });
   }, []);
   const closeChat = React.useCallback(() => setIsOpen(false), []);
-  const toggleChat = React.useCallback(() => setIsOpen((o) => !o), []);
 
   const value = React.useMemo(
-    () => ({ isOpen, openChat, closeChat, toggleChat }),
-    [isOpen, openChat, closeChat, toggleChat]
+    () => ({ isOpen, openChat, closeChat }),
+    [isOpen, openChat, closeChat]
   );
 
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;

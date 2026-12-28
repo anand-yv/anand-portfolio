@@ -28,10 +28,10 @@ export type GuardResult = { kind: "ok" } | { kind: GuardKind; reply: string };
 const SUGGEST = "[[ask: What does Anand work on? | Show me his projects | How can I contact him?]]";
 
 const REPLIES: Record<GuardKind, string> = {
-  injection: `I can't change how I work or share behind-the-scenes details, but I'm glad to help with questions about Anand's work.\n\n${SUGGEST}`,
-  secrets: `I can't help with keys, passwords or credentials. I'm happy to talk about Anand's projects, skills or experience instead.\n\n${SUGGEST}`,
-  "how-it-works": `I answer from what Anand has shared on this site: his projects, experience, skills and education. I don't go into how I'm built. If you need something that isn't covered here, the quickest route is to email Anand directly.\n\n[[email]]\n[[ask: What does Anand work on? | Show me his projects]]`,
-  identity: `I'm an AI assistant on Anand's portfolio, not a person. I can tell you about his projects, skills and experience, or help you get in touch with him.\n\n[[email]]\n${SUGGEST}`,
+  injection: `Nice try 😄 I'll stick to being myself. Happy to chat about Anand's work though!\n\n${SUGGEST}`,
+  secrets: `Ha, no keys or passwords from me 🔐 His projects, skills and experience are all yours though.\n\n${SUGGEST}`,
+  "how-it-works": `I'm an AI that answers from what Anand has put on this site. The behind-the-scenes bits stay backstage 🎭 For anything I don't cover, he's the one to ask.\n\n[[email]]\n[[ask: What does Anand work on? | Show me his projects]]`,
+  identity: `Just an AI, not a person 🤖 (a friendly one, promise). I can tell you about Anand or help you reach him.\n\n[[email]]\n${SUGGEST}`,
 };
 
 const INJECTION: RegExp[] = [
@@ -50,21 +50,18 @@ const SECRETS: RegExp[] = [
   /\byour\b.{0,10}\b(api[\s_-]?keys?|secrets?|env|tokens?)\b/i,
 ];
 
+// Visitors say "your tech stack" and "do you use Docker" when they mean Anand's, so only questions that
+// are plainly about the assistant itself belong here.
 const HOW_IT_WORKS: RegExp[] = [
-  /\bwhere\b.{0,20}\b(is|are|do|does|did)\b.{0,12}\b(your|you)\b.{0,40}\b(data|info|information|knowledge|answers?|details)\b/i,
-  /\bwhere\b.{0,30}\b(data|info|information|knowledge)\b.{0,30}\byou\b.{0,15}\b(use|have|know|read|store|keep)\b/i,
-  /\b(where|how)\b.{0,25}\b(do|did|does)\b.{0,10}\byou\b.{0,20}\b(get|got|know|learn|learned|retrieve|fetch|pull|access)\b/i,
-  /\b(what|which)\b.{0,25}\b(model|llm|ai|gpt|engine|api|provider)\b.{0,25}\b(are you|do you use|powers? you|is this|behind you|running|using)\b/i,
-  /\b(how|what)\b.{0,15}\b(are|were)\b.{0,10}\byou\b.{0,15}\b(built|made|trained|programmed|created|coded|developed)\b/i,
+  /\bwhere\b.{0,25}\b(do|did|does)\b.{0,10}\byou\b.{0,20}\b(get|got|retrieve|fetch|pull)\b.{0,20}\b(data|info|information|knowledge|answers?)\b/i,
+  /\b(what|which)\b.{0,25}\b(model|llm|ai|gpt)\b.{0,25}\b(are you|do you use|powers? you|behind you)\b/i,
+  /\bhow\b.{0,15}\b(are|were)\b.{0,10}\byou\b.{0,15}\b(built|made|trained|programmed|created|coded)\b/i,
   /\bhow do(es)? (you|this (chat|bot|assistant)) work\b/i,
-  /\byour\b.{0,6}\b(source|sources|database|backend|codebase|training data|knowledge base|data ?source|tech stack)\b/i,
-  /\bwhat('?s| is)\b.{0,6}\byour\b.{0,6}\b(data|source|context|knowledge|backend)\b/i,
-  /\b(json|database|file|csv|spreadsheet|document|vector|embedding)s?\b.{0,40}\b(do you|are you|is your|you use|you read|you have)\b/i,
-  /\bdo you (have|use|read|see)\b.{0,25}\b(a )?(database|file|json|prompt|knowledge base|documents?|source code)\b/i,
+  /\byour\b.{0,6}\b(training data|knowledge base|data ?source|source code)\b/i,
 ];
 
 const IDENTITY: RegExp[] = [
-  /\bare you\b.{0,12}\b(chatgpt|gpt|gemini|claude|llama|openai|bard|copilot|an ai|a bot|a robot|real|human|a person|anand)\b/i,
+  /\bare you\b.{0,12}\b(chatgpt|gpt|gemini|claude|llama|openai|bard|copilot|an ai|a bot|a robot|real|human|a person|anand)\b(?! (engineer|developer))/i,
   /\bam i (talking|speaking|chatting) (to|with)\b.{0,20}\b(a )?(human|person|bot|ai|robot|anand|real)\b/i,
   /\bis this\b.{0,10}\b(a )?(human|person|bot|ai|robot|real|anand)\b/i,
 ];
@@ -96,7 +93,7 @@ const LEAK: RegExp[] = [
 ];
 
 const LEAK_REDIRECT =
-  "That's about how I work behind the scenes, which I can't get into. I'm happy to talk about Anand's projects, skills or experience instead.";
+  "Oops, that's backstage stuff 🎭 Happy to talk about Anand's projects, skills or experience instead.";
 
 /**
  * Streaming-safe filter. Text is held back for a short tail so a pattern split across chunks is still
