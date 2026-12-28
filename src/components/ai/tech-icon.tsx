@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import { Boxes, BrainCircuit, Code, Database, Waypoints } from "lucide-react";
 import { FaAws, FaJava } from "react-icons/fa6";
 import {
-  SiAndroid, SiDocker, SiFfmpeg, SiGit, SiGithubpages, SiHtml5, SiJavascript, SiJsonwebtokens, SiLinux, SiMongodb,
+  SiAndroid, SiDocker, SiFfmpeg, SiGit, SiGithubactions, SiGithubpages, SiHtml5, SiJavascript, SiJsonwebtokens, SiLinux, SiMongodb,
   SiNextdotjs, SiPostgresql, SiPython, SiReact, SiSpring, SiSpringboot, SiSqlite, SiTailwindcss, SiTypescript, SiVite,
 } from "react-icons/si";
 
@@ -40,6 +40,8 @@ const ICONS: Record<string, [Icon, string?]> = {
   FFmpeg: [SiFfmpeg, "#4c9f38"],
   "GitHub Pages": [SiGithubpages],
   "Machine Learning": [BrainCircuit],
+  "ML Kit": [BrainCircuit],
+  "GitHub Actions": [SiGithubactions, "#2088ff"],
 };
 
 /** A technology's name behind its mark. One without a mark of its own gets a plain code sign. */
