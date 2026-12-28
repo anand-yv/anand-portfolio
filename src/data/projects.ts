@@ -75,6 +75,26 @@ export const projects: Project[] = [
     liveUrl: "https://anand-yv.github.io/Health-Assist-AI/",
   },
   {
+    id: "rewear",
+    title: "Rewear",
+    description: "Offline Android wardrobe app that suggests an outfit for the day from clothes you forget about. Under 1 MB, no account, no ads.",
+    longDescription:
+      "An Android app that gets you wearing the clothes you already own. It suggests one outfit for today or tomorrow, often built around a forgotten piece, with the reason the colours work, and keeps a diary of what you wore. A photo of a piece is optional; when added, the background is removed on the phone with ML Kit and the colours are filled in. Everything stays on the phone. It goes online only for the optional Ask AI feature, which uses your own Gemini, Claude or OpenAI key.",
+    technologies: ["Android", "Java", "SQLite", "ML Kit", "GitHub Actions"],
+    category: "mobile",
+    highlights: [
+      "Rule-based colour matching that explains each suggestion",
+      "Slide to swap just the shirt, pant or shoes",
+      "About a 694 KB download, with one runtime library; CI enforces a 1 MB limit",
+      "API keys are encrypted on the phone and left out of backups",
+      "Unit-tested matching logic in plain Java, kept apart from Android code",
+    ],
+    githubUrl: "https://github.com/anand-yv/rewear",
+    imageUrl: "/projects/rewear.png",
+    liveUrl: "https://github.com/anand-yv/rewear/releases/latest",
+    liveLabel: "Download APK",
+  },
+  {
     id: "screen-pulse",
     title: "Screen Pulse",
     description: "Ad-free, offline Android screen-time tracker with a Material-style UI. A 55 KB APK with no libraries and no internet permission.",

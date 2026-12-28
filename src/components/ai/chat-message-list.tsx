@@ -1,14 +1,13 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeSanitize from "rehype-sanitize";
-import { ArrowUpRight, Check, Copy, FileText, Mail, RotateCcw } from "lucide-react";
-import { personalInfo } from "@/data/personal";
+import { Check, Copy, RotateCcw } from "lucide-react";
+import { ContactCard, EducationCard, EmailButton, ExperienceCard, ProjectList, ProjectsCard, ResumeButton, SkillsCard } from "@/components/ai/chat-cards";
 import { projects } from "@/data/projects";
-import type { GotoTarget } from "@/lib/chat-directives";
+import type { ChatCard, GotoTarget } from "@/lib/chat-directives";
 import { cn } from "@/lib/utils";
 
 export type ChatMessage = {
@@ -24,6 +23,7 @@ export type ChatMessage = {
   goto?: GotoTarget[];
   email?: boolean;
   resume?: boolean;
+  cards?: ChatCard[];
   suggestions?: string[];
 };
 
@@ -70,63 +70,29 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-function ProjectMiniCard({ id }: { id: string }) {
-  const project = projects.find((p) => p.id === id);
-  if (!project) return null;
-  return (
-    <div className="w-full max-w-[92%] rounded-md border p-3">
-      <p className="font-mono text-xs text-muted-foreground">{project.category}</p>
-      <p className="mt-1 text-sm font-medium text-foreground">{project.title}</p>
-      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{project.description}</p>
-      <p className="mt-2 font-mono text-xs text-muted-foreground">{project.technologies.slice(0, 3).join(" · ")}</p>
-      <div className="mt-2 flex gap-3">
-        {project.githubUrl ? (
-          <Link
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link inline-flex items-center gap-0.5 text-xs text-foreground"
-          >
-            Code <ArrowUpRight className="size-3" aria-hidden />
-          </Link>
-        ) : null}
-        {project.liveUrl ? (
-          <Link
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link inline-flex items-center gap-0.5 text-xs text-foreground"
-          >
-            Live <ArrowUpRight className="size-3" aria-hidden />
-          </Link>
-        ) : null}
-      </div>
-    </div>
-  );
-}
+const CARDS: Record<ChatCard, React.ComponentType> = {
+  skills: SkillsCard,
+  experience: ExperienceCard,
+  education: EducationCard,
+  contact: ContactCard,
+  projects: ProjectsCard,
+};
 
 function ActionButtons({ message, onGoto }: { message: ChatMessage; onGoto: (target: GotoTarget) => void }) {
-  const hasAny = message.goto?.length || message.email || message.resume;
-  if (!hasAny) return null;
-  const btn =
-    "btn gap-1 px-2.5 py-1 text-xs text-foreground";
+  // The contact card already holds the email and resume buttons.
+  const contact = message.cards?.includes("contact");
+  const email = message.email && !contact;
+  const resume = message.resume && !contact;
+  if (!message.goto?.length && !email && !resume) return null;
   return (
     <div className="flex flex-wrap gap-1.5">
       {message.goto?.map((t) => (
-        <button key={t} type="button" onClick={() => onGoto(t)} className={btn}>
+        <button key={t} type="button" onClick={() => onGoto(t)} className="btn gap-1 px-2.5 py-1 text-xs text-foreground">
           ↓ {GOTO_LABELS[t]}
         </button>
       ))}
-      {message.email ? (
-        <a href={`mailto:${personalInfo.email}`} className={btn}>
-          <Mail className="size-3.5" aria-hidden /> Email Anand
-        </a>
-      ) : null}
-      {message.resume && personalInfo.resumeUrl ? (
-        <a href={personalInfo.resumeUrl} target="_blank" rel="noopener noreferrer" className={btn}>
-          <FileText className="size-3.5" aria-hidden /> Resume
-        </a>
-      ) : null}
+      {email ? <EmailButton /> : null}
+      {resume ? <ResumeButton /> : null}
     </div>
   );
 }
@@ -153,7 +119,7 @@ function MessageBubble({
 
   if (isUser) {
     return (
-      <div className="flex justify-end">
+      <div data-question className="flex justify-end">
         <div className="max-w-[85%] rounded-md bg-foreground px-3 py-2 text-sm leading-relaxed break-words text-background">
           <p className="whitespace-pre-wrap">{message.content}</p>
         </div>
@@ -194,7 +160,14 @@ function MessageBubble({
 
       {!message.isLoading && !message.error ? (
         <>
-          {message.projects?.map((id) => <ProjectMiniCard key={id} id={id} />)}
+          {message.cards?.map((name) => {
+            const Card = CARDS[name];
+            return <Card key={name} />;
+          })}
+          {/* The full list already holds any project that would be picked out. */}
+          {message.projects?.length && !message.cards?.includes("projects") ? (
+            <ProjectList items={projects.filter((p) => message.projects?.includes(p.id))} />
+          ) : null}
           <ActionButtons message={message} onGoto={onGoto} />
           {isLast && !busy && message.suggestions?.length ? (
             <div className="flex flex-wrap gap-1.5">
@@ -250,8 +223,8 @@ export function ChatMessageList({
         <div className="space-y-3">
           <div className="max-w-[92%] rounded-md border bg-card px-3 py-2 text-sm leading-relaxed text-foreground">
             <p>
-              Hi! I&apos;m Anand&apos;s portfolio assistant. Ask me about his projects, skills, experience, or
-              how to get in touch.
+              Hey! 👋 I&apos;m Anand&apos;s AI sidekick. Projects, skills, experience, saying hi to him: ask away,
+              no formalities needed.
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
